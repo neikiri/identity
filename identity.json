@@ -1,0 +1,34 @@
+{
+  "face_colors": {
+    "R": {"name": "Red", "hex": "#FF3B45"},
+    "O": {"name": "Orange", "hex": "#FF7A00"},
+    "A": {"name": "Amber", "hex": "#FFB800"},
+    "Y": {"name": "Yellow", "hex": "#FFE135"},
+    "L": {"name": "Lime", "hex": "#B4F000"},
+    "G": {"name": "Green", "hex": "#00D66B"},
+    "T": {"name": "Turquoise", "hex": "#00D9B5"},
+    "C": {"name": "Cyan", "hex": "#00D9FF"},
+    "B": {"name": "Blue", "hex": "#3984FF"},
+    "I": {"name": "Indigo", "hex": "#6961FF"},
+    "V": {"name": "Violet", "hex": "#A855F7"},
+    "M": {"name": "Magenta", "hex": "#E83DFF"},
+    "P": {"name": "Pink", "hex": "#FF69B4"},
+    "W": {"name": "White", "hex": "#F5F7FF"},
+    "S": {"name": "Silver", "hex": "#B8C2D1"}
+  },
+  "background_colors": {
+    "1": {"name": "Obsidian", "hex": "#0B0D12"},
+    "2": {"name": "Midnight", "hex": "#080E1A"},
+    "0": {"name": "Transparent", "hex": null}
+  },
+  "formats": {
+    "svg": {"name": "SVG", "type": "vector"},
+    "png": {"name": "PNG", "type": "raster"},
+    "webp": {"name": "WebP", "type": "raster"}
+  },
+  "shapes": {
+    "square": {"name": "Square", "suffix": ""},
+    "circle": {"name": "Circle", "suffix": "-circle"}
+  },
+  "raster_sizes": [1024, 2048]
+}
