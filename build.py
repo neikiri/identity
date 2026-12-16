@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -18,6 +19,8 @@ EXCLUSIVES = ROOT / "exclusives"
 COLOR_GALLERY = ROOT / "mask" / "colors"
 SVG_NS = "http://www.w3.org/2000/svg"
 XLINK_NS = "http://www.w3.org/1999/xlink"
+FRAME_INSET_PERCENT = 2
+DEFAULT_FRAME_WIDTH = 3.0
 ET.register_namespace("", SVG_NS)
 ET.register_namespace("xlink", XLINK_NS)
 
@@ -28,6 +31,17 @@ class Export:
     variant: tuple[str, str, str]
     format: str
     size: int | None = None
+
+
+@dataclass(frozen=True)
+class Frame:
+    color: str
+    width: float
+
+    @property
+    def suffix(self) -> str:
+        width = str(self.width).removesuffix(".0")
+        return f"-frame-{self.color[1:].lower()}-{width}pct"
 
 
 def find_exclusives() -> dict[str, Path]:
@@ -42,13 +56,54 @@ def slug(name: str) -> str:
     return "-".join(name.casefold().split())
 
 
+def parse_hex_color(value: str) -> str:
+    digits = value.removeprefix("#")
+    if not re.fullmatch(r"(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})", digits):
+        raise argparse.ArgumentTypeError(f"expected an RGB HEX color (#RGB or #RRGGBB), got {value!r}")
+    if len(digits) == 3:
+        digits = "".join(digit * 2 for digit in digits)
+    return f"#{digits.upper()}"
+
+
+def parse_palette_color(value: str, codes: dict, *, allow_original: bool = False) -> str:
+    if value in codes or (allow_original and value == "original"):
+        return value
+    try:
+        return parse_hex_color(value)
+    except argparse.ArgumentTypeError:
+        choices = [*codes, "original"] if allow_original else list(codes)
+        raise argparse.ArgumentTypeError(
+            f"expected one of {', '.join(choices)} or an RGB HEX color (#RGB or #RRGGBB), got {value!r}"
+        ) from None
+
+
+def palette_color(colors: dict, value: str) -> dict:
+    if value.startswith("#"):
+        return {"name": f"hex-{value[1:].lower()}", "hex": value}
+    return colors[value]
+
+
+def parse_frame_width(value: str) -> float:
+    limit = 50 - FRAME_INSET_PERCENT
+    error = f"frame width must be a percentage greater than 0 and less than {limit}"
+    try:
+        width = float(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(error) from None
+    if not 0 < width < limit:
+        raise argparse.ArgumentTypeError(error)
+    return width
+
+
 def mask_stem(config: dict, face: str, background: str, shape: str) -> str:
-    face_name = slug(config["face_colors"][face]["name"])
-    background_name = slug(config["background_colors"][background]["name"])
+    face_name = slug(palette_color(config["face_colors"], face)["name"])
+    background_name = slug(palette_color(config["background_colors"], background)["name"])
     return f"mask-{face_name}-{background_name}-{shape}"
 
 
-def plan_exports(config: dict, args: argparse.Namespace, exclusive: str | None = None) -> list[Export]:
+def plan_exports(
+    config: dict, args: argparse.Namespace, exclusive: str | None = None, frame: Frame | None = None,
+) -> list[Export]:
     if exclusive is None:
         faces = args.face or config["face_colors"]
         backgrounds = args.background or config["background_colors"]
@@ -77,8 +132,11 @@ def plan_exports(config: dict, args: argparse.Namespace, exclusive: str | None =
             folder = Path("exclusives", avatar.parent)
             background_suffix = ""
             if background != "original":
-                background_suffix = f"-{slug(config['background_colors'][background]['name'])}"
+                background_name = palette_color(config["background_colors"], background)["name"]
+                background_suffix = f"-{slug(background_name)}"
             stem = f"{avatar.name}{background_suffix}-{shape}"
+        if frame is not None:
+            stem += frame.suffix
         for size, fmt in outputs:
             dimensions = "" if size is None else f"-{size}x{size}"
             path = folder / fmt / f"{stem}{dimensions}.{fmt}"
@@ -91,6 +149,23 @@ def circle_geometry(root: ET.Element) -> dict[str, str]:
     return {"cx": f"{x + width / 2:g}", "cy": f"{y + height / 2:g}", "r": f"{min(width, height) / 2:g}"}
 
 
+def add_frame(root: ET.Element, frame: Frame) -> None:
+    bounds = circle_geometry(root)
+    avatar_radius = float(bounds["r"])
+    diameter = 2 * avatar_radius
+    stroke_width = diameter * (frame.width / 100)
+    outer_radius = avatar_radius - diameter * (FRAME_INSET_PERCENT / 100)
+    # SVG centers the stroke on its path. Keep the outer edge at the same inset for every width.
+    ET.SubElement(root, f"{{{SVG_NS}}}circle", {
+        "cx": bounds["cx"],
+        "cy": bounds["cy"],
+        "r": f"{outer_radius - stroke_width / 2:g}",
+        "fill": "none",
+        "stroke": frame.color,
+        "stroke-width": f"{stroke_width:g}",
+    })
+
+
 def mask_svg(config: dict, face: str, background: str, shape: str) -> ET.ElementTree:
     document = ET.parse(ROOT / "sources" / "mask.svg")
     root = document.getroot()
@@ -100,8 +175,8 @@ def mask_svg(config: dict, face: str, background: str, shape: str) -> ET.Element
     if rect is None or face_group is None or defs is None:
         raise ValueError("sources/mask.svg must contain the background, face, and defs elements.")
 
-    face_group.set("fill", config["face_colors"][face]["hex"])
-    background_color = config["background_colors"][background]["hex"]
+    face_group.set("fill", palette_color(config["face_colors"], face)["hex"])
+    background_color = palette_color(config["background_colors"], background)["hex"]
     if background_color is None:
         root.remove(rect)
     else:
@@ -144,7 +219,7 @@ def exclusive_svg(config: dict, source: Path, background: str, shape: str) -> ET
         if plate is not None and plate.get("data-circle-background") != "transparent":
             color = plate.get("fill")
     else:
-        color = config["background_colors"][background]["hex"]
+        color = palette_color(config["background_colors"], background)["hex"]
 
     if color is None:
         if plate is not None:
@@ -165,7 +240,7 @@ def exclusive_svg(config: dict, source: Path, background: str, shape: str) -> ET
 
 def render_exports(
     config: dict, exports: list[Export], stage: Path, magick: str | None,
-    exclusive_source: Path | None = None,
+    exclusive_source: Path | None = None, frame: Frame | None = None,
 ) -> None:
     variants = groupby(exports, key=lambda item: item.variant)
     raster_svg = stage / "render.svg"
@@ -177,6 +252,9 @@ def render_exports(
         else:
             document = exclusive_svg(config, exclusive_source, background, shape)
         root = document.getroot()
+        if frame is not None:
+            add_frame(root, frame)
+            ET.indent(document, space="  ")
         rendered_size = None
         for item in items:
             target = stage / item.path
@@ -253,6 +331,12 @@ def write_reference(config: dict) -> Path:
             lines.append(f"| `{code}` | {color['name']} | {value} |")
         lines.append("")
 
+    lines.extend([
+        "`--face` and `--background` accept the palette codes above and custom RGB HEX colors",
+        "such as `'#ABC'` or `'#102030'`. Quote values that start with `#` in the shell.",
+        "",
+    ])
+
     sizes = ", ".join(f"{size} × {size} px" for size in config["raster_sizes"])
     lines.extend(["## Formats and sizes", "", "| Format | Extension | Sizes |", "| --- | --- | --- |"])
     for extension, fmt in config["formats"].items():
@@ -263,9 +347,9 @@ def write_reference(config: dict) -> Path:
         "",
         "## Shapes and filenames",
         "",
-        "`mask-<face>-<background>-<shape>[-<width>x<height>].<fmt>` uses lowercase color names,",
-        "the shape, and the file extension. Mask PNG and WebP files include pixel dimensions.",
-        "Use the short color codes above with `--face` and `--background`.",
+        "`mask-<face>-<background>-<shape>[-frame-<hex>-<width>pct][-<size>x<size>].<fmt>`",
+        "uses lowercase palette names or `hex-rrggbb` for custom colors. Mask PNG and WebP",
+        "files include pixel dimensions.",
         "",
         "| Shape | Suffix |",
         "| --- | --- |",
@@ -282,8 +366,10 @@ def write_reference(config: dict) -> Path:
         "- `mask-amber-obsidian-square.svg` is the square Amber mask on Obsidian.",
         "- `mask-amber-obsidian-circle.svg` is the circular Amber mask on Obsidian.",
         f"- `mask-amber-transparent-circle-{config['raster_sizes'][0]}x{config['raster_sizes'][0]}.webp` is a transparent Amber avatar.",
+        "- `mask-hex-aabbcc-hex-102030-square-frame-00d9ff-3pct.svg` uses custom face, background, and frame colors.",
         "",
-        "The [color gallery](../mask/colors/) has a square SVG on Obsidian for each face color.",
+        "The [color gallery](../mask/colors/) has a square SVG on Obsidian for each palette color.",
+        "See the [frame gallery](../frames/) for examples and build commands.",
         "",
     ])
     path = ROOT / "docs" / "mask.md"
@@ -299,11 +385,24 @@ def main() -> None:
     parser.add_argument("--version", action="version", version=version)
     parser.add_argument("--output-dir", type=Path, default=ROOT / "dist", help="export folder (default: dist/)")
     parser.add_argument("--exclusive", metavar="ID", help="exclusive slug or category/slug")
-    parser.add_argument("--face", choices=config["face_colors"], action="append", help="face color code, repeatable")
-    parser.add_argument("--background", choices=[*config["background_colors"], "original"], action="append", help="background code, repeatable; original is exclusive-only")
+    parser.add_argument(
+        "--face", metavar="CODE|HEX", action="append",
+        type=lambda value: parse_palette_color(value, config["face_colors"]),
+        help="Mask face palette code or RGB HEX color, repeatable",
+    )
+    parser.add_argument(
+        "--background", metavar="CODE|HEX|original", action="append",
+        type=lambda value: parse_palette_color(value, config["background_colors"], allow_original=True),
+        help="background palette code or RGB HEX color, repeatable; original is exclusive-only",
+    )
     parser.add_argument("--shape", choices=config["shapes"], action="append", help="shape, repeatable")
     parser.add_argument("--format", choices=config["formats"], action="append", help="file format, repeatable")
     parser.add_argument("--size", type=int, action="append", help="square size in pixels, repeatable; exclusive sizes may be any positive integer")
+    parser.add_argument("--frame", type=parse_hex_color, metavar="HEX", help="add a circular frame in this RGB HEX color")
+    parser.add_argument(
+        "--frame-width", type=parse_frame_width, metavar="PERCENT",
+        help=f"frame thickness as a percentage of the avatar width (default: {DEFAULT_FRAME_WIDTH:g})",
+    )
     parser.add_argument("--zip", action="store_true", help="also create a ZIP of the full export and exclusive SVGs")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true", help="list planned files without writing them")
@@ -313,20 +412,24 @@ def main() -> None:
     args = parser.parse_args()
 
     filters = ("exclusive", "face", "background", "shape", "format", "size")
-    if args.zip and any(getattr(args, name) for name in filters):
+    has_filters = any(getattr(args, name) is not None for name in (*filters, "frame", "frame_width"))
+    if args.frame_width is not None and args.frame is None:
+        parser.error("--frame-width requires --frame")
+    frame = Frame(args.frame, args.frame_width or DEFAULT_FRAME_WIDTH) if args.frame is not None else None
+    if args.zip and has_filters:
         parser.error("--zip requires a full, unfiltered build")
     if args.write_docs:
-        if args.zip or any(getattr(args, name) for name in filters):
+        if args.zip or has_filters:
             parser.error("--write-docs cannot be combined with export filters or --zip")
         print(write_reference(config))
         return
     if args.write_gallery:
-        if args.zip or any(getattr(args, name) for name in filters):
+        if args.zip or has_filters:
             parser.error("--write-gallery cannot be combined with export filters or --zip")
         print(write_color_gallery(config))
         return
     if args.list_exclusives:
-        if args.zip or any(getattr(args, name) for name in filters):
+        if args.zip or has_filters:
             parser.error("--list-exclusives cannot be combined with export filters or --zip")
         print("\n".join(find_exclusives()))
         return
@@ -362,7 +465,7 @@ def main() -> None:
             sizes = ", ".join(map(str, config["raster_sizes"]))
             parser.error(f"mask sizes must be one of {sizes}")
 
-    exports = plan_exports(config, args, exclusive_id)
+    exports = plan_exports(config, args, exclusive_id, frame)
     output = args.output_dir.resolve()
     archive_name = f"identity-{version}.zip"
     if args.dry_run:
@@ -381,7 +484,7 @@ def main() -> None:
         output.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix=".mask-build-", dir=output) as temporary:
             stage = Path(temporary)
-            render_exports(config, exports, stage, magick, exclusive_source)
+            render_exports(config, exports, stage, magick, exclusive_source, frame)
             if args.zip:
                 with ZipFile(stage / archive_name, "w", ZIP_DEFLATED) as archive:
                     for item in exports:

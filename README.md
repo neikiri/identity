@@ -1,6 +1,6 @@
 # Neikiri Identity
 
-Logos and profile images for Neikiri. Current version **v1.5.0**.
+Logos and profile images for Neikiri. Current version **v2.0.0** adds [avatar frames and custom HEX colors](#frames-and-custom-colors).
 
 <img src="sources/mask.svg" alt="White Neikiri mask on a black background" width="220">
 
@@ -93,7 +93,7 @@ python build.py --dry-run
 python build.py --zip
 ```
 
-The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v1.5.0.zip` with those masks under `mask/` and both square and circle SVGs for all 40 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
+The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v2.0.0.zip` with those masks under `mask/` and both square and circle SVGs for all 40 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
 
 Filter the build by face color, background, shape, format, or raster size. For example, this command builds a transparent Amber avatar in PNG and WebP at 1024 × 1024 pixels.
 
@@ -111,4 +111,19 @@ Run `python build.py --list-exclusives` to see the available IDs. Pass a full ID
 python build.py --exclusive arcade/8-bit --size 256 --format webp --shape circle --background 0
 ```
 
-This writes `dist/exclusives/arcade/webp/8-bit-transparent-circle-256x256.webp`. The default export is the square SVG with its original background and dimensions. Choose `--background 0` for transparency, `1` for Obsidian, `2` for Midnight, or `original` for the avatar's default background. Octo Cut's default circle keeps the area outside its silhouette transparent. Exclusive exports accept any positive pixel size. PNG and WebP use the configured raster sizes when `--size` is omitted. Repeat `--size`, `--format`, `--shape`, or `--background` for multiple outputs. Add `--dry-run` to list the planned files without writing them.
+This writes `dist/exclusives/arcade/webp/8-bit-transparent-circle-256x256.webp`. The default export is the square SVG with its original background and dimensions. Choose `--background 0` for transparency, `1` for Obsidian, `2` for Midnight, `original` for the avatar's default background, or a HEX color such as `'#17253A'`. Octo Cut's default circle keeps the area outside its silhouette transparent. Exclusive exports accept any positive pixel size. PNG and WebP use the configured raster sizes when `--size` is omitted. Repeat `--size`, `--format`, `--shape`, or `--background` for multiple outputs. Add `--dry-run` to list the planned files without writing them.
+
+### Frames and custom colors
+
+Add `--frame '#00D9FF'` to draw a colored ring on a Mask or exclusive avatar. Frames work with square and circle exports in SVG, PNG, and WebP. The ring's outer edge sits 2% of the image width inside a centered circular crop, so a square upload keeps its full ring when displayed as a circular avatar.
+
+Set `--frame-width` to control the thickness as a percentage of the image width. The default is `3`, about 31 px on a 1024 px image. Decimal values work, and the width must be greater than `0` and less than `48`. The export filename includes the frame color and width, for example `-frame-00d9ff-3pct`.
+
+Use `--face` to set the Mask face color and `--background` to set either avatar's background. Both accept palette codes and RGB HEX colors. Custom colors use `hex-rrggbb` in filenames. `--face`, `--background`, and `--frame` accept three- or six-digit HEX with an optional `#`. Quote the value when it starts with `#`.
+
+```sh
+python build.py --face '#F1B8FF' --background '#101522' --shape square --format png --size 1024 --frame '#00D9FF'
+python build.py --exclusive cosmic/saturn --background '#161B2B' --shape circle --format png --size 1024 --frame '#FFB800' --frame-width 5
+```
+
+Browse the [frame gallery](frames/) for four examples and the commands that generated them.

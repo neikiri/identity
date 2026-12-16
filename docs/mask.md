@@ -30,6 +30,9 @@ Regenerate this reference from [identity.json](../identity.json) with `python bu
 | `2` | Midnight | `#080E1A` |
 | `0` | Transparent | Transparent |
 
+`--face` and `--background` accept the palette codes above and custom RGB HEX colors
+such as `'#ABC'` or `'#102030'`. Quote values that start with `#` in the shell.
+
 ## Formats and sizes
 
 | Format | Extension | Sizes |
@@ -40,9 +43,9 @@ Regenerate this reference from [identity.json](../identity.json) with `python bu
 
 ## Shapes and filenames
 
-`mask-<face>-<background>-<shape>[-<width>x<height>].<fmt>` uses lowercase color names,
-the shape, and the file extension. Mask PNG and WebP files include pixel dimensions.
-Use the short color codes above with `--face` and `--background`.
+`mask-<face>-<background>-<shape>[-frame-<hex>-<width>pct][-<size>x<size>].<fmt>`
+uses lowercase palette names or `hex-rrggbb` for custom colors. Mask PNG and WebP
+files include pixel dimensions.
 
 | Shape | Suffix |
 | --- | --- |
@@ -56,5 +59,7 @@ WebP exports use lossless encoding.
 - `mask-amber-obsidian-square.svg` is the square Amber mask on Obsidian.
 - `mask-amber-obsidian-circle.svg` is the circular Amber mask on Obsidian.
 - `mask-amber-transparent-circle-1024x1024.webp` is a transparent Amber avatar.
+- `mask-hex-aabbcc-hex-102030-square-frame-00d9ff-3pct.svg` uses custom face, background, and frame colors.
 
-The [color gallery](../mask/colors/) has a square SVG on Obsidian for each face color.
+The [color gallery](../mask/colors/) has a square SVG on Obsidian for each palette color.
+See the [frame gallery](../frames/) for examples and build commands.
