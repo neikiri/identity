@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="tide-title">
+  <title id="tide-title">Neikiri Tide</title>
+  <defs>
+    <linearGradient id="tide-water" x1="15%" y1="0%" x2="75%" y2="100%">
+      <stop stop-color="#7FF5DC"/>
+      <stop offset="52%" stop-color="#00D9B5"/>
+      <stop offset="100%" stop-color="#138BB6"/>
+    </linearGradient>
+    <g id="tide-eye">
+      <path fill="url(#tide-water)" d="M 130 373 C 191 358 223 373 270 399 C 307 419 339 431 390 433 C 421 479 430 539 407 583 C 334 614 243 592 186 543 C 135 499 112 430 130 373 Z"/>
+      <path fill="#D3FFF5" d="M 130 373 C 191 358 223 373 270 399 C 307 419 339 431 390 433 C 364 454 325 459 283 441 C 228 419 190 400 126 415 C 125 401 126 386 130 373 Z"/>
+      <path fill="#1489AA" d="M 151 462 C 218 517 285 544 357 549 C 312 568 255 553 211 529 C 185 514 163 490 151 462 Z"/>
+    </g>
+    <path id="tide-brow" d="M 153 261 C 218 230 306 233 383 286"/>
+  </defs>
+  <rect id="background" width="1000" height="1000" fill="#080E1A"/>
+  <g fill="none" stroke="#35D8C8" stroke-width="32" stroke-linecap="round">
+    <use xlink:href="#tide-brow"/>
+    <use xlink:href="#tide-brow" transform="translate(1000 0) scale(-1 1)"/>
+  </g>
+  <use xlink:href="#tide-eye"/>
+  <use xlink:href="#tide-eye" transform="translate(1000 0) scale(-1 1)"/>
+  <path fill="url(#tide-water)" d="M 313 719 C 382 767 458 796 526 774 C 574 758 593 727 611 691 C 632 647 663 631 698 641 C 729 650 742 680 730 710 C 712 680 673 678 661 714 C 645 783 601 837 538 855 C 450 881 363 846 306 770 C 291 748 292 731 313 719 Z"/>
+  <path fill="#D3FFF5" d="M 585 733 C 596 720 603 706 611 691 C 632 647 663 631 698 641 C 729 650 742 680 730 710 C 716 687 691 679 675 693 C 644 675 618 709 585 733 Z"/>
+</svg>

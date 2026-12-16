@@ -1,6 +1,6 @@
 # Neikiri Identity
 
-Logos and profile images for Neikiri. Current version **v1.3.0**.
+Logos and profile images for Neikiri. Current version **v1.4.0**.
 
 <img src="sources/mask.svg" alt="White Neikiri mask on a black background" width="220">
 
@@ -14,6 +14,14 @@ Logos and profile images for Neikiri. Current version **v1.3.0**.
 ## Exclusive avatars
 
 Choose a preview to open its square SVG. Circular SVGs are included in the release ZIP and can be generated with `--shape circle`.
+
+### Elements
+
+<a href="exclusives/elements/ember-square.svg"><img src="exclusives/elements/ember-square.svg" alt="Ember" width="88"></a>
+<a href="exclusives/elements/frost-square.svg"><img src="exclusives/elements/frost-square.svg" alt="Frost" width="88"></a>
+<a href="exclusives/elements/storm-square.svg"><img src="exclusives/elements/storm-square.svg" alt="Storm" width="88"></a>
+<a href="exclusives/elements/tide-square.svg"><img src="exclusives/elements/tide-square.svg" alt="Tide" width="88"></a>
+<a href="exclusives/elements/overgrowth-square.svg"><img src="exclusives/elements/overgrowth-square.svg" alt="Overgrowth" width="88"></a>
 
 ### Cosmic
 
@@ -69,7 +77,7 @@ python build.py --dry-run
 python build.py --zip
 ```
 
-The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v1.3.0.zip` with those masks under `mask/` and both square and circle SVGs for all 25 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
+The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v1.4.0.zip` with those masks under `mask/` and both square and circle SVGs for all 30 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
 
 Filter the build by face color, background, shape, format, or raster size. For example, this command builds a transparent Amber avatar in PNG and WebP at 1024 × 1024 pixels.
 
