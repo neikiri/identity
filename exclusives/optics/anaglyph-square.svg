@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="anaglyph-title">
+  <title id="anaglyph-title">Neikiri Anaglyph</title>
+  <desc>A Neikiri face with horizontally offset red and cyan silhouettes and a light overlap.</desc>
+  <defs>
+    <path id="anaglyph-mask" d="M 126 340 C 222 334 292 358 352 409 C 412 460 445 540 443 605
+      C 442 631 429 637 406 637 C 299 636 204 591 154 525 C 121 482 112 407 126 340 Z
+      M 874 340 C 778 334 708 358 648 409 C 588 460 555 540 557 605
+      C 558 631 571 637 594 637 C 701 636 796 591 846 525 C 879 482 888 407 874 340 Z
+      M 177 228 C 269 224 356 263 417 344 C 429 363 409 379 393 364
+      C 324 302 256 274 176 272 C 153 271 154 228 177 228 Z
+      M 823 228 C 731 224 644 263 583 344 C 571 363 591 379 607 364
+      C 676 302 744 274 824 272 C 847 271 846 228 823 228 Z
+      M 338 720 C 419 779 581 779 662 720 C 680 706 699 727 684 746
+      C 591 848 409 848 316 746 C 301 727 320 706 338 720 Z"/>
+    <clipPath id="anaglyph-red-channel" clipPathUnits="userSpaceOnUse">
+      <use xlink:href="#anaglyph-mask" transform="translate(-28 0)"/>
+    </clipPath>
+  </defs>
+  <rect id="background" width="1000" height="1000" fill="#080E1A"/>
+  <use xlink:href="#anaglyph-mask" transform="translate(-28 0)" fill="#FF4D62"/>
+  <use xlink:href="#anaglyph-mask" transform="translate(28 0)" fill="#28E4F6"/>
+  <g clip-path="url(#anaglyph-red-channel)">
+    <use xlink:href="#anaglyph-mask" transform="translate(28 0)" fill="#EAF9FF"/>
+  </g>
+</svg>

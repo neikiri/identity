@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="viper-title">
+  <title id="viper-title">Neikiri Viper</title>
+  <desc>A Neikiri face with lime and gold eyes, narrow vertical pupils and low-set brows.</desc>
+  <defs>
+    <linearGradient id="viper-iris" x2="0%" y2="100%">
+      <stop stop-color="#F2E96B"/>
+      <stop offset="0.53" stop-color="#C1ED63"/>
+      <stop offset="1" stop-color="#559D68"/>
+    </linearGradient>
+    <g id="viper-eye">
+      <path fill="url(#viper-iris)" d="M 129 370 C 248 370 357 404 466 474 C 450 531 409 577 345 590
+        C 244 609 161 553 130 467 C 119 434 118 396 129 370 Z"/>
+      <path fill="#80B75C" d="M 144 461 C 205 543 334 584 429 535 C 399 574 354 592 310 589
+        C 228 584 165 537 144 461 Z"/>
+      <path fill="#101D1C" d="M 283 398 C 301 438 299 520 283 577 C 264 531 264 453 283 398 Z"/>
+      <path fill="#F9FFBC" d="M 316 435 Q 353 444 383 462 Q 346 461 314 452 Z"/>
+    </g>
+    <path id="viper-brow" d="M 119 326 C 247 316 365 359 453 433 C 349 388 235 355 128 355
+      C 112 355 105 329 119 326 Z"/>
+  </defs>
+  <rect id="background" width="1000" height="1000" fill="#0B0D12"/>
+  <g fill="#91CE78">
+    <use xlink:href="#viper-brow"/>
+    <use xlink:href="#viper-brow" transform="translate(1000 0) scale(-1 1)"/>
+  </g>
+  <use xlink:href="#viper-eye"/>
+  <use xlink:href="#viper-eye" transform="translate(1000 0) scale(-1 1)"/>
+  <path fill="#BDEC73" d="M 333 720 C 427 765 570 771 664 699 C 682 686 696 705 680 724
+    C 586 822 428 824 324 745 C 307 731 315 712 333 720 Z"/>
+</svg>

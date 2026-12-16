@@ -1,6 +1,6 @@
 # Neikiri Identity
 
-Logos and profile images for Neikiri. Current version **v1.4.0**.
+Logos and profile images for Neikiri. Current version **v1.5.0**.
 
 <img src="sources/mask.svg" alt="White Neikiri mask on a black background" width="220">
 
@@ -60,6 +60,22 @@ Choose a preview to open its square SVG. Circular SVGs are included in the relea
 <a href="exclusives/emotions/glitch-square.svg"><img src="exclusives/emotions/glitch-square.svg" alt="Glitch" width="88"></a>
 <a href="exclusives/emotions/split-mood-square.svg"><img src="exclusives/emotions/split-mood-square.svg" alt="Split Mood" width="88"></a>
 
+### Instinct
+
+<a href="exclusives/instinct/barn-owl-square.svg"><img src="exclusives/instinct/barn-owl-square.svg" alt="Barn Owl" width="88"></a>
+<a href="exclusives/instinct/viper-square.svg"><img src="exclusives/instinct/viper-square.svg" alt="Viper" width="88"></a>
+<a href="exclusives/instinct/moth-square.svg"><img src="exclusives/instinct/moth-square.svg" alt="Moth" width="88"></a>
+<a href="exclusives/instinct/cuttlefish-square.svg"><img src="exclusives/instinct/cuttlefish-square.svg" alt="Cuttlefish" width="88"></a>
+<a href="exclusives/instinct/jumping-spider-square.svg"><img src="exclusives/instinct/jumping-spider-square.svg" alt="Jumping Spider" width="88"></a>
+
+### Optics
+
+<a href="exclusives/optics/prism-square.svg"><img src="exclusives/optics/prism-square.svg" alt="Prism" width="88"></a>
+<a href="exclusives/optics/fisheye-square.svg"><img src="exclusives/optics/fisheye-square.svg" alt="Fisheye" width="88"></a>
+<a href="exclusives/optics/anaglyph-square.svg"><img src="exclusives/optics/anaglyph-square.svg" alt="Anaglyph" width="88"></a>
+<a href="exclusives/optics/mirror-fold-square.svg"><img src="exclusives/optics/mirror-fold-square.svg" alt="Mirror Fold" width="88"></a>
+<a href="exclusives/optics/fresnel-square.svg"><img src="exclusives/optics/fresnel-square.svg" alt="Fresnel" width="88"></a>
+
 ### Amber Cut
 
 <a href="exclusives/random/amber-cut-square.svg"><img src="exclusives/random/amber-cut-square.svg" alt="Amber Cut" width="88"></a>
@@ -77,7 +93,7 @@ python build.py --dry-run
 python build.py --zip
 ```
 
-The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v1.4.0.zip` with those masks under `mask/` and both square and circle SVGs for all 30 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
+The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v1.5.0.zip` with those masks under `mask/` and both square and circle SVGs for all 40 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
 
 Filter the build by face color, background, shape, format, or raster size. For example, this command builds a transparent Amber avatar in PNG and WebP at 1024 × 1024 pixels.
 

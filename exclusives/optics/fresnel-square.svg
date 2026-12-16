@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="fresnel-title">
+  <title id="fresnel-title">Neikiri Fresnel</title>
+  <desc>A Neikiri face with luminous concentric arcs contained within the eyes.</desc>
+  <defs>
+    <path id="fresnel-lens" d="M 127 342 C 230 332 318 354 376 415 C 426 468 450 540 447 613
+      C 446 636 434 644 411 644 C 299 643 202 592 151 522 C 119 478 106 397 127 342 Z"/>
+    <clipPath id="fresnel-profile" clipPathUnits="userSpaceOnUse">
+      <use xlink:href="#fresnel-lens"/>
+    </clipPath>
+    <g id="fresnel-eye">
+      <use xlink:href="#fresnel-lens" fill="#142941"/>
+      <g clip-path="url(#fresnel-profile)" fill="none">
+        <circle cx="155" cy="408" r="75" stroke="#E7FCFF" stroke-width="29"/>
+        <circle cx="155" cy="408" r="137" stroke="#A8F5EF" stroke-width="33"/>
+        <circle cx="155" cy="408" r="204" stroke="#74DFDB" stroke-width="36"/>
+        <circle cx="155" cy="408" r="278" stroke="#559EDE" stroke-width="40"/>
+      </g>
+      <use xlink:href="#fresnel-lens" fill="none" stroke="#7BC5E5" stroke-width="10"/>
+    </g>
+    <path id="fresnel-brow" d="M 170 246 C 273 232 363 285 416 353 C 424 362 410 378 398 366
+      C 333 304 254 268 172 272 C 157 273 155 249 170 246 Z"/>
+  </defs>
+  <rect id="background" width="1000" height="1000" fill="#080E1A"/>
+  <g fill="#93D9F3">
+    <use xlink:href="#fresnel-brow"/>
+    <use xlink:href="#fresnel-brow" transform="translate(1000 0) scale(-1 1)"/>
+  </g>
+  <use xlink:href="#fresnel-eye"/>
+  <use xlink:href="#fresnel-eye" transform="translate(1000 0) scale(-1 1)"/>
+  <path d="M 334 729 C 429 802 571 802 666 729" fill="none" stroke="#73C6E5" stroke-width="44" stroke-linecap="round"/>
+  <path d="M 373 747 C 454 790 546 790 627 747" fill="none" stroke="#D5F9FC" stroke-width="10" stroke-linecap="round"/>
+</svg>
