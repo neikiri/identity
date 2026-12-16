@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="wow-title">
+  <title id="wow-title">Neikiri WOW</title>
+  <rect width="1000" height="1000" fill="#0B0D12"/>
+  <g transform="translate(60 94) scale(0.88)">
+    <g transform="rotate(-8 500 512)">
+      <g fill="none" stroke="#00D9FF" stroke-width="42" stroke-linecap="round">
+        <path d="M 185 266 C 223 194 313 161 389 212"/>
+        <path d="M 599 210 C 650 151 730 169 780 228"/>
+      </g>
+      <g fill="#00D9FF">
+        <ellipse cx="292" cy="464" rx="136" ry="167"/>
+        <ellipse cx="702" cy="438" rx="117" ry="150"/>
+        <ellipse cx="510" cy="797" rx="100" ry="109"/>
+      </g>
+      <g fill="#0B0D12">
+        <ellipse cx="320" cy="475" rx="49" ry="62"/>
+        <ellipse cx="677" cy="456" rx="43" ry="58"/>
+        <ellipse cx="510" cy="797" rx="48" ry="59"/>
+      </g>
+    </g>
+  </g>
+</svg>
