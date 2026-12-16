@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="sleep-mode-title">
+  <title id="sleep-mode-title">Neikiri Sleep Mode</title>
+  <circle cx="500" cy="500" r="500" fill="#080E1A"/>
+  <g transform="translate(60 94) scale(0.88)">
+    <g fill="none" stroke="#A855F7" stroke-linecap="round">
+      <path d="M 166 321 Q 263 273 362 322 M 643 316 Q 735 276 827 326" stroke-width="39"/>
+      <path d="M 108 436 C 182 573 309 609 415 497 M 588 495 C 689 598 806 569 889 435" stroke-width="58"/>
+    </g>
+    <ellipse cx="500" cy="749" rx="93" ry="61" fill="#A855F7"/>
+    <ellipse cx="500" cy="746" rx="46" ry="24" fill="#080E1A"/>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="hypno-title">
+  <title id="hypno-title">Neikiri Hypno</title>
+  <circle cx="500" cy="500" r="500" fill="#0B0D12"/>
+  <g fill="#E83DFF" transform="translate(60 94) scale(0.88)">
+    <path fill="none" stroke="#E83DFF" stroke-width="38" stroke-linecap="round"
+      d="M 139 238 C 211 192 329 202 402 268"/>
+    <path d="M 838 106
+      C 729 106 629 161 575 247
+      L 562 269 C 555 281 562 291 573 287 L 593 275
+      C 671 212 749 177 845 141 C 865 133 859 106 838 106 Z"/>
+    <path fill="none" stroke="#E83DFF" stroke-width="41" stroke-linecap="round"
+      d="M 259 487 C 254 456 282 445 303 462
+      C 342 493 311 548 264 543 C 198 536 175 467 204 419
+      C 241 357 329 367 370 422 C 427 499 379 594 296 617
+      C 198 644 107 569 104 471 C 101 401 143 337 204 316"/>
+    <path d="M 947 284
+      C 849 280 776 301 708 345 C 641 389 595 451 573 518
+      C 560 556 556 598 560 631 L 590 668
+      C 692 680 784 652 859 582 C 931 515 968 435 968 344
+      C 968 327 967 313 964 301 Z"/>
+    <path transform="rotate(12 500 840)" d="M 360 787
+      C 398 818 449 834 500 834 C 551 834 602 818 640 787
+      C 658 772 682 793 669 814 C 625 882 566 920 500 920
+      C 434 920 375 882 331 814 C 318 793 342 772 360 787 Z"/>
+  </g>
+</svg>

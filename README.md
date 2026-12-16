@@ -1,6 +1,6 @@
 # Neikiri Identity
 
-Logos and profile images for Neikiri. Current version **v1.0.0**.
+Logos and profile images for Neikiri. Current version **v1.1.0**.
 
 <img src="sources/mask.svg" alt="White Neikiri mask on a black background" width="220">
 
@@ -11,9 +11,17 @@ Logos and profile images for Neikiri. Current version **v1.0.0**.
 
 <img src="legacy/plain/plain-1000x1336.png" alt="Legacy Plain logo" height="110"> <img src="legacy/cyber/cyber-circle-1024x1024.png" alt="Legacy Cyber logo" height="110">
 
+## Exclusive avatars
+
+- [Amber Cut](exclusives/amber-cut.svg) is a standalone edition with faceted eyes and a bolder smile.
+- The [GitHub collection](exclusives/github/) has four avatars inspired by contributions, pull requests, merges, and the Octocat.
+- The [Emotions collection](exclusives/emotions/) has ten distinct expressions, from Wink to Split Mood.
+
+<img src="exclusives/amber-cut.svg" alt="Amber Cut avatar" width="96"> <img src="exclusives/github/octo-cut.svg" alt="Octo Cut avatar with a green outline" width="96"> <img src="exclusives/emotions/wow.svg" alt="WOW avatar with wide cyan eyes" width="96">
+
 ## Downloads
 
-Get the ZIP of generated mask assets from [GitHub Releases](https://github.com/neikiri/identity/releases).
+Download the 450 generated mask variants and all 15 exclusive SVGs in one ZIP from [GitHub Releases](https://github.com/neikiri/identity/releases).
 
 ## Build locally
 
@@ -24,7 +32,7 @@ python build.py --dry-run
 python build.py --zip
 ```
 
-The full build writes 450 mask variants to `dist/mask/`. With `--zip`, it also creates `dist/identity-v1.0.0.zip`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
+The full build writes 450 mask variants to `dist/mask/`. With `--zip`, it creates `dist/identity-v1.1.0.zip` with the generated variants under `mask/` and the hand-edited SVGs under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
 
 Filter the build by face color, background, shape, format, or raster size. For example, this command builds a transparent Amber avatar in PNG and WebP at 1024 × 1024 pixels.
 

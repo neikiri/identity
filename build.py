@@ -191,7 +191,7 @@ def main() -> None:
     parser.add_argument("--shape", choices=config["shapes"], action="append", help="shape, repeatable")
     parser.add_argument("--format", choices=config["formats"], action="append", help="file format, repeatable")
     parser.add_argument("--size", type=int, choices=config["raster_sizes"], action="append", help="raster size, repeatable")
-    parser.add_argument("--zip", action="store_true", help="also create a ZIP of the full export")
+    parser.add_argument("--zip", action="store_true", help="also create a ZIP of the full export and exclusive SVGs")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true", help="list planned files without writing them")
     mode.add_argument("--write-docs", action="store_true", help="regenerate docs/mask.md from identity.json")
@@ -235,6 +235,9 @@ def main() -> None:
                 with ZipFile(stage / archive_name, "w", ZIP_DEFLATED) as archive:
                     for item in exports:
                         archive.write(stage / item.path, item.path.as_posix())
+                    for asset in sorted((ROOT / "exclusives").rglob("*.svg")):
+                        if asset.is_file():
+                            archive.write(asset, asset.relative_to(ROOT).as_posix())
 
             for item in exports:
                 target = output / item.path

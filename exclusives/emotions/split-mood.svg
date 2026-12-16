@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="split-mood-title">
+  <title id="split-mood-title">Neikiri Split Mood</title>
+  <defs>
+    <linearGradient id="split-mood-mouth" gradientUnits="userSpaceOnUse" x1="325" y1="800" x2="677" y2="800">
+      <stop offset="50%" stop-color="#FFB800"/>
+      <stop offset="50%" stop-color="#3984FF"/>
+    </linearGradient>
+  </defs>
+  <circle cx="500" cy="500" r="500" fill="#0B0D12"/>
+  <g transform="translate(60 94) scale(0.88)">
+    <g fill="#FFB800">
+      <path d="M 142 175 C 253 155 367 227 440 317
+        C 454 334 437 356 416 343 C 332 295 247 245 135 211
+        C 112 204 119 179 142 175 Z"/>
+      <path d="M 72 405 C 211 396 347 456 439 569
+        L 422 616 C 302 644 183 613 113 550
+        C 71 512 54 462 72 405 Z"/>
+    </g>
+    <path fill="none" stroke="#3984FF" stroke-width="43" stroke-linecap="round"
+      d="M 598 219 C 673 127 792 128 865 198"/>
+    <ellipse cx="728" cy="446" rx="143" ry="158" fill="#3984FF" transform="rotate(16 728 446)"/>
+    <ellipse cx="704" cy="463" rx="48" ry="60" fill="#0B0D12" transform="rotate(16 704 463)"/>
+    <path d="M 325 819 C 383 775 418 786 477 813 C 541 842 616 825 677 761"
+      fill="none" stroke="url(#split-mood-mouth)" stroke-width="54" stroke-linecap="round"/>
+  </g>
+</svg>

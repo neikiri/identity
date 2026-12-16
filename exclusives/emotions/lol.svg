@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="lol-title">
+  <title id="lol-title">Neikiri LOL</title>
+  <circle cx="500" cy="500" r="500" fill="#0B0D12"/>
+  <g transform="translate(60 94) scale(0.88)">
+    <g fill="none" stroke="#FFE135" stroke-linecap="round">
+      <path d="M 163 234 C 240 186 328 190 400 237 M 609 224 C 688 174 771 191 831 237" stroke-width="41"/>
+      <path d="M 110 554 C 202 379 315 356 421 507 M 580 511 C 696 371 797 385 884 557" stroke-width="63"/>
+    </g>
+    <path fill="#FFE135" d="M 284 677
+      C 393 729 597 729 716 666 C 742 652 759 674 753 701
+      C 729 842 632 928 504 928 C 378 928 281 848 256 715
+      C 250 686 264 667 284 677 Z"/>
+    <path fill="#0B0D12" d="M 311 739
+      C 410 770 592 768 693 724 C 666 816 595 876 504 876
+      C 412 876 341 819 311 739 Z"/>
+    <path fill="#FFB800" d="M 415 853
+      C 439 809 488 803 521 828 C 552 809 586 826 601 850
+      C 570 867 539 876 504 876 C 470 876 441 868 415 853 Z"/>
+  </g>
+</svg>
