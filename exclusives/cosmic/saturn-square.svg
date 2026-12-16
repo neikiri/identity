@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="saturn-title">
+  <title id="saturn-title">Neikiri Saturn</title>
+  <defs>
+    <linearGradient id="saturn-globe" x1="10%" y1="10%" x2="80%" y2="100%">
+      <stop stop-color="#FFE3A0"/>
+      <stop offset="56%" stop-color="#F8A65D"/>
+      <stop offset="100%" stop-color="#BB533D"/>
+    </linearGradient>
+    <clipPath id="saturn-disc">
+      <circle cx="695" cy="467" r="120"/>
+    </clipPath>
+  </defs>
+  <rect id="background" width="1000" height="1000" fill="#0B0D12"/>
+  <path fill="#FFC776" d="M 152 243 C 237 216 329 239 401 298 C 420 314 404 335 384 325 C 308 286 235 276 153 276 C 125 276 126 251 152 243 Z"/>
+  <path fill="url(#saturn-globe)" d="M 136 341 C 248 348 330 397 380 465 C 426 527 430 569 410 602 C 316 631 214 600 163 529 C 124 476 111 411 136 341 Z"/>
+  <path fill="#FFE8A9" d="M 151 399 C 238 410 311 441 361 490 C 290 460 229 451 163 450 C 156 435 153 419 151 399 Z"/>
+  <path fill="none" stroke="#C8838F" stroke-width="29" stroke-linecap="round" d="M 606 291 C 664 237 749 224 807 252"/>
+  <ellipse cx="695" cy="467" rx="199" ry="57" transform="rotate(-28 695 467)"
+    fill="none" stroke="#D28A79" stroke-width="28"/>
+  <circle cx="695" cy="467" r="120" fill="url(#saturn-globe)"/>
+  <g clip-path="url(#saturn-disc)" transform="rotate(-13 695 467)">
+    <path fill="#FFE5A4" d="M 550 415 C 651 434 744 425 836 398 L 841 428 C 737 455 636 462 550 446 Z"/>
+    <path fill="#B5523E" d="M 549 510 C 643 522 738 503 842 470 L 845 507 C 750 540 651 555 550 543 Z"/>
+  </g>
+  <path fill="none" stroke="#FFF0BE" stroke-width="28" stroke-linecap="round" transform="rotate(-28 695 467)"
+    d="M 496 467 A 199 57 0 0 0 894 467"/>
+  <path fill="#FFC776" transform="translate(60 50) scale(0.88)" d="M 360 787
+    C 398 818 449 834 500 834 C 551 834 602 818 640 787
+    C 658 772 682 793 669 814 C 625 882 566 920 500 920
+    C 434 920 375 882 331 814 C 318 793 342 772 360 787 Z"/>
+</svg>

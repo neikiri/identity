@@ -1,6 +1,6 @@
 # Neikiri Identity
 
-Logos and profile images for Neikiri. Current version **v1.2.0**.
+Logos and profile images for Neikiri. Current version **v1.3.0**.
 
 <img src="sources/mask.svg" alt="White Neikiri mask on a black background" width="220">
 
@@ -14,6 +14,14 @@ Logos and profile images for Neikiri. Current version **v1.2.0**.
 ## Exclusive avatars
 
 Choose a preview to open its square SVG. Circular SVGs are included in the release ZIP and can be generated with `--shape circle`.
+
+### Cosmic
+
+<a href="exclusives/cosmic/eclipse-square.svg"><img src="exclusives/cosmic/eclipse-square.svg" alt="Eclipse" width="88"></a>
+<a href="exclusives/cosmic/saturn-square.svg"><img src="exclusives/cosmic/saturn-square.svg" alt="Saturn" width="88"></a>
+<a href="exclusives/cosmic/comet-square.svg"><img src="exclusives/cosmic/comet-square.svg" alt="Comet" width="88"></a>
+<a href="exclusives/cosmic/black-hole-square.svg"><img src="exclusives/cosmic/black-hole-square.svg" alt="Black Hole" width="88"></a>
+<a href="exclusives/cosmic/constellation-square.svg"><img src="exclusives/cosmic/constellation-square.svg" alt="Constellation" width="88"></a>
 
 ### Arcade
 
@@ -61,7 +69,7 @@ python build.py --dry-run
 python build.py --zip
 ```
 
-The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v1.2.0.zip` with those masks under `mask/` and both square and circle SVGs for all 20 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
+The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v1.3.0.zip` with those masks under `mask/` and both square and circle SVGs for all 25 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
 
 Filter the build by face color, background, shape, format, or raster size. For example, this command builds a transparent Amber avatar in PNG and WebP at 1024 × 1024 pixels.
 

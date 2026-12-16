@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="comet-title">
+  <title id="comet-title">Neikiri Comet</title>
+  <defs>
+    <linearGradient id="comet-tail" gradientUnits="userSpaceOnUse" x1="566" y1="607" x2="870" y2="285">
+      <stop stop-color="#E9FBFF"/>
+      <stop offset="44%" stop-color="#50E8FF"/>
+      <stop offset="100%" stop-color="#3984FF"/>
+    </linearGradient>
+    <linearGradient id="comet-eye" x1="8%" y1="8%" x2="80%" y2="94%">
+      <stop stop-color="#C5F6FF"/>
+      <stop offset="75%" stop-color="#00BDEB"/>
+      <stop offset="100%" stop-color="#3476EB"/>
+    </linearGradient>
+  </defs>
+  <rect id="background" width="1000" height="1000" fill="#080E1A"/>
+  <path fill="none" stroke="#75DEFF" stroke-width="34" stroke-linecap="round"
+    d="M 159 260 C 237 225 321 244 391 291 M 602 312 C 663 265 728 241 794 231"/>
+  <path fill="url(#comet-eye)" d="M 132 345 C 236 342 326 383 379 452 C 421 507 435 556 416 595 C 319 620 225 594 173 535 C 132 489 113 416 132 345 Z"/>
+  <path fill="#3984FF" d="M 146 403 C 191 462 250 504 313 522 C 247 521 197 499 166 468 C 156 448 149 426 146 403 Z"/>
+  <path fill="url(#comet-tail)" d="M 874 287 C 825 351 813 390 800 440 C 783 507 758 575 686 609 C 639 632 582 618 561 576 C 538 530 557 477 603 447 C 651 416 722 412 874 287 Z"/>
+  <path fill="#E9FBFF" d="M 581 558 C 571 524 594 494 637 473 C 675 455 709 445 740 427 C 714 454 685 476 655 494 C 622 515 600 536 581 558 Z"/>
+  <path fill="none" stroke="#3984FF" stroke-width="20" stroke-linecap="round" d="M 773 541 C 809 494 825 447 837 406"/>
+  <path fill="none" stroke="#75DEFF" stroke-width="64" stroke-linecap="round" d="M 345 755 C 425 852 577 854 665 742"/>
+</svg>
