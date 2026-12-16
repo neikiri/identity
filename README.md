@@ -1,6 +1,6 @@
 # Neikiri Identity
 
-Logos and profile images for Neikiri. Current version **v2.0.0** adds [avatar frames and custom HEX colors](#frames-and-custom-colors).
+Logos and profile images for Neikiri. Current version **v2.1.0** adds the [Chaos collection](#chaos) and [adjustable frame inset](#frames-and-custom-colors).
 
 <img src="sources/mask.svg" alt="White Neikiri mask on a black background" width="220">
 
@@ -14,6 +14,14 @@ Logos and profile images for Neikiri. Current version **v2.0.0** adds [avatar fr
 ## Exclusive avatars
 
 Choose a preview to open its square SVG. Circular SVGs are included in the release ZIP and can be generated with `--shape circle`.
+
+### Chaos
+
+<a href="exclusives/chaos/faultline-square.svg"><img src="exclusives/chaos/faultline-square.svg" alt="Faultline" width="88"></a>
+<a href="exclusives/chaos/ink-spill-square.svg"><img src="exclusives/chaos/ink-spill-square.svg" alt="Ink Spill" width="88"></a>
+<a href="exclusives/chaos/misprint-square.svg"><img src="exclusives/chaos/misprint-square.svg" alt="Misprint" width="88"></a>
+<a href="exclusives/chaos/ricochet-square.svg"><img src="exclusives/chaos/ricochet-square.svg" alt="Ricochet" width="88"></a>
+<a href="exclusives/chaos/tangle-square.svg"><img src="exclusives/chaos/tangle-square.svg" alt="Tangle" width="88"></a>
 
 ### Elements
 
@@ -93,7 +101,7 @@ python build.py --dry-run
 python build.py --zip
 ```
 
-The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v2.0.0.zip` with those masks under `mask/` and both square and circle SVGs for all 40 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
+The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v2.1.0.zip` with those masks under `mask/` and both square and circle SVGs for all 45 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
 
 Filter the build by face color, background, shape, format, or raster size. For example, this command builds a transparent Amber avatar in PNG and WebP at 1024 × 1024 pixels.
 
@@ -115,14 +123,17 @@ This writes `dist/exclusives/arcade/webp/8-bit-transparent-circle-256x256.webp`.
 
 ### Frames and custom colors
 
-Add `--frame '#00D9FF'` to draw a colored ring on a Mask or exclusive avatar. Frames work with square and circle exports in SVG, PNG, and WebP. The ring's outer edge sits 2% of the image width inside a centered circular crop, so a square upload keeps its full ring when displayed as a circular avatar.
+Add `--frame '#00D9FF'` to draw a colored ring on a Mask or exclusive avatar. Frames work with square and circle exports in SVG, PNG, and WebP.
 
-Set `--frame-width` to control the thickness as a percentage of the image width. The default is `3`, about 31 px on a 1024 px image. Decimal values work, and the width must be greater than `0` and less than `48`. The export filename includes the frame color and width, for example `-frame-00d9ff-3pct`.
+- `--frame-width` controls thickness as a percentage of the image width. The default is `3`, about 31 px on a 1024 px image.
+- `--frame-inset` controls the gap from the ring's outer edge to the edge of a centered circular crop, also as a percentage of the image width. The default is `2`. Use a smaller value such as `0.5` for a larger ring, `0` to bring it to the crop edge, or a larger value for a tighter crop.
+
+Both options accept decimal values. The width must be positive, the inset must be zero or greater, and their sum must be below `50`. Export filenames include the frame color and width, plus the inset when it differs from `2`, for example `-frame-00d9ff-3pct-inset-0.5pct`.
 
 Use `--face` to set the Mask face color and `--background` to set either avatar's background. Both accept palette codes and RGB HEX colors. Custom colors use `hex-rrggbb` in filenames. `--face`, `--background`, and `--frame` accept three- or six-digit HEX with an optional `#`. Quote the value when it starts with `#`.
 
 ```sh
-python build.py --face '#F1B8FF' --background '#101522' --shape square --format png --size 1024 --frame '#00D9FF'
+python build.py --face '#F1B8FF' --background '#101522' --shape square --format png --size 1024 --frame '#00D9FF' --frame-inset 0.5
 python build.py --exclusive cosmic/saturn --background '#161B2B' --shape circle --format png --size 1024 --frame '#FFB800' --frame-width 5
 ```
 

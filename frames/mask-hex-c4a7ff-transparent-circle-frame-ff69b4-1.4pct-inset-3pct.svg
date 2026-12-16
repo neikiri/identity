@@ -18,5 +18,5 @@
       <path transform="translate(60 94) scale(0.88)" d="M 360 787       C 398 818 449 834 500 834       C 551 834 602 818 640 787       C 658 772 682 793 669 814       C 625 882 566 920 500 920       C 434 920 375 882 331 814       C 318 793 342 772 360 787 Z" />
     </g>
   </g>
-  <circle cx="500" cy="500" r="452.5" fill="none" stroke="#FF69B4" stroke-width="55" />
+  <circle cx="500" cy="500" r="463" fill="none" stroke="#FF69B4" stroke-width="14" />
 </svg>

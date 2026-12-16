@@ -19,7 +19,7 @@ EXCLUSIVES = ROOT / "exclusives"
 COLOR_GALLERY = ROOT / "mask" / "colors"
 SVG_NS = "http://www.w3.org/2000/svg"
 XLINK_NS = "http://www.w3.org/1999/xlink"
-FRAME_INSET_PERCENT = 2
+DEFAULT_FRAME_INSET = 2.0
 DEFAULT_FRAME_WIDTH = 3.0
 ET.register_namespace("", SVG_NS)
 ET.register_namespace("xlink", XLINK_NS)
@@ -37,11 +37,16 @@ class Export:
 class Frame:
     color: str
     width: float
+    inset: float = DEFAULT_FRAME_INSET
 
     @property
     def suffix(self) -> str:
         width = str(self.width).removesuffix(".0")
-        return f"-frame-{self.color[1:].lower()}-{width}pct"
+        suffix = f"-frame-{self.color[1:].lower()}-{width}pct"
+        if self.inset != DEFAULT_FRAME_INSET:
+            inset = str(self.inset).removesuffix(".0")
+            suffix += f"-inset-{inset}pct"
+        return suffix
 
 
 def find_exclusives() -> dict[str, Path]:
@@ -84,13 +89,12 @@ def palette_color(colors: dict, value: str) -> dict:
 
 
 def parse_frame_width(value: str) -> float:
-    limit = 50 - FRAME_INSET_PERCENT
-    error = f"frame width must be a percentage greater than 0 and less than {limit}"
+    error = "frame width must be a percentage greater than 0 and less than 50"
     try:
         width = float(value)
     except ValueError:
         raise argparse.ArgumentTypeError(error) from None
-    if not 0 < width < limit:
+    if not 0 < width < 50:
         raise argparse.ArgumentTypeError(error)
     return width
 
@@ -154,15 +158,15 @@ def add_frame(root: ET.Element, frame: Frame) -> None:
     avatar_radius = float(bounds["r"])
     diameter = 2 * avatar_radius
     stroke_width = diameter * (frame.width / 100)
-    outer_radius = avatar_radius - diameter * (FRAME_INSET_PERCENT / 100)
+    outer_radius = avatar_radius - diameter * (frame.inset / 100)
     # SVG centers the stroke on its path. Keep the outer edge at the same inset for every width.
     ET.SubElement(root, f"{{{SVG_NS}}}circle", {
         "cx": bounds["cx"],
         "cy": bounds["cy"],
-        "r": f"{outer_radius - stroke_width / 2:g}",
+        "r": f"{outer_radius - stroke_width / 2:.15g}",
         "fill": "none",
         "stroke": frame.color,
-        "stroke-width": f"{stroke_width:g}",
+        "stroke-width": f"{stroke_width:.15g}",
     })
 
 
@@ -347,7 +351,7 @@ def write_reference(config: dict) -> Path:
         "",
         "## Shapes and filenames",
         "",
-        "`mask-<face>-<background>-<shape>[-frame-<hex>-<width>pct][-<size>x<size>].<fmt>`",
+        "`mask-<face>-<background>-<shape>[-frame-<hex>-<width>pct[-inset-<inset>pct]][-<size>x<size>].<fmt>`",
         "uses lowercase palette names or `hex-rrggbb` for custom colors. Mask PNG and WebP",
         "files include pixel dimensions.",
         "",
@@ -367,6 +371,10 @@ def write_reference(config: dict) -> Path:
         "- `mask-amber-obsidian-circle.svg` is the circular Amber mask on Obsidian.",
         f"- `mask-amber-transparent-circle-{config['raster_sizes'][0]}x{config['raster_sizes'][0]}.webp` is a transparent Amber avatar.",
         "- `mask-hex-aabbcc-hex-102030-square-frame-00d9ff-3pct.svg` uses custom face, background, and frame colors.",
+        "",
+        "`--frame-inset` sets the gap from the ring's outer edge to the edge of a centered circular crop",
+        "as a percentage of the image width. The default is `2`. Use `0` to reach the crop edge.",
+        "An inset other than `2` adds a suffix such as `-inset-0.5pct` to the filename.",
         "",
         "The [color gallery](../mask/colors/) has a square SVG on Obsidian for each palette color.",
         "See the [frame gallery](../frames/) for examples and build commands.",
@@ -403,6 +411,10 @@ def main() -> None:
         "--frame-width", type=parse_frame_width, metavar="PERCENT",
         help=f"frame thickness as a percentage of the avatar width (default: {DEFAULT_FRAME_WIDTH:g})",
     )
+    parser.add_argument(
+        "--frame-inset", type=float, metavar="PERCENT",
+        help=f"gap from the frame's outer edge to the circular crop, as a percentage of the avatar width (default: {DEFAULT_FRAME_INSET:g})",
+    )
     parser.add_argument("--zip", action="store_true", help="also create a ZIP of the full export and exclusive SVGs")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true", help="list planned files without writing them")
@@ -412,10 +424,21 @@ def main() -> None:
     args = parser.parse_args()
 
     filters = ("exclusive", "face", "background", "shape", "format", "size")
-    has_filters = any(getattr(args, name) is not None for name in (*filters, "frame", "frame_width"))
-    if args.frame_width is not None and args.frame is None:
-        parser.error("--frame-width requires --frame")
-    frame = Frame(args.frame, args.frame_width or DEFAULT_FRAME_WIDTH) if args.frame is not None else None
+    frame_filters = ("frame_width", "frame_inset")
+    has_filters = any(getattr(args, name) is not None for name in (*filters, "frame", *frame_filters))
+    frame = None
+    if args.frame is None:
+        for name in frame_filters:
+            if getattr(args, name) is not None:
+                parser.error(f"--{name.replace('_', '-')} requires --frame")
+    else:
+        width = args.frame_width or DEFAULT_FRAME_WIDTH
+        inset = DEFAULT_FRAME_INSET if args.frame_inset is None else args.frame_inset
+        if not 0 <= inset < 50:
+            parser.error("--frame-inset must be a percentage of at least 0 and less than 50")
+        if width + inset >= 50:
+            parser.error("--frame-width and --frame-inset must add up to less than 50 percent")
+        frame = Frame(args.frame, width, max(0.0, inset))
     if args.zip and has_filters:
         parser.error("--zip requires a full, unfiltered build")
     if args.write_docs:
