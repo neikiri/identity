@@ -27,8 +27,8 @@
     "webp": {"name": "WebP", "type": "raster"}
   },
   "shapes": {
-    "square": {"name": "Square", "suffix": ""},
-    "circle": {"name": "Circle", "suffix": "-circle"}
+    "square": {"name": "Square"},
+    "circle": {"name": "Circle"}
   },
   "raster_sizes": [1024, 2048]
 }

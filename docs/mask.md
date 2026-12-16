@@ -40,18 +40,21 @@ Regenerate this reference from [identity.json](../identity.json) with `python bu
 
 ## Shapes and filenames
 
-`mask-<fc>-<bc>[<shape>][-<width>x<height>].<fmt>` uses the face color code,
-the background code, an optional shape suffix, and the file extension. Only raster files carry pixel dimensions.
+`mask-<face>-<background>-<shape>[-<width>x<height>].<fmt>` uses lowercase color names,
+the shape, and the file extension. Mask PNG and WebP files include pixel dimensions.
+Use the short color codes above with `--face` and `--background`.
 
 | Shape | Suffix |
 | --- | --- |
-| Square | Default |
+| Square | `-square` |
 | Circle | `-circle` |
 
 Circle exports use a centered circular clip on a square canvas. The corners are transparent
 and the face keeps its position and proportions. Background `0` leaves the whole area around the face transparent.
 WebP exports use lossless encoding.
 
-- `mask-A-1.svg` is the square Amber mask on Obsidian.
-- `mask-A-1-circle.svg` is the circular Amber mask on Obsidian.
-- `mask-A-0-circle-1024x1024.webp` is a transparent Amber avatar.
+- `mask-amber-obsidian-square.svg` is the square Amber mask on Obsidian.
+- `mask-amber-obsidian-circle.svg` is the circular Amber mask on Obsidian.
+- `mask-amber-transparent-circle-1024x1024.webp` is a transparent Amber avatar.
+
+The [color gallery](../mask/colors/) has a square SVG on Obsidian for each face color.

@@ -17,7 +17,7 @@
       C 329 212 251 177 155 141
       C 135 133 141 106 162 106 Z"/>
   </defs>
-  <rect width="1000" height="1000" fill="#0B0D12"/>
+  <rect id="background" width="1000" height="1000" fill="#0B0D12" data-circle-background="transparent"/>
   <path fill="#0B0D12" stroke="#00D66B" stroke-width="18" stroke-linejoin="round" d="M 176 289
     L 161 123 Q 159 106 175 113 L 342 185
     C 434 150 533 150 620 185

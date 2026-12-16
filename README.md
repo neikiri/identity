@@ -1,25 +1,52 @@
 # Neikiri Identity
 
-Logos and profile images for Neikiri. Current version **v1.1.1**.
+Logos and profile images for Neikiri. Current version **v1.2.0**.
 
 <img src="sources/mask.svg" alt="White Neikiri mask on a black background" width="220">
 
 ## Logos
 
-- **Mask** is the current logo. The [source SVG](sources/mask.svg) is white on black. The [mask reference](docs/mask.md) lists the available colors, shapes, sizes, and filename conventions.
+- **Mask** is the current logo. The [source SVG](sources/mask.svg) is white on black and uses the broader Amber Cut smile for better legibility at avatar sizes. Choose any of the 15 face colors in the [SVG color gallery](mask/colors/) or see the [mask reference](docs/mask.md) for all export options.
 - **Plain** and **Cyber** are earlier logos. The original assets are available in [legacy](legacy/).
 
 <img src="legacy/plain/plain-1000x1336.png" alt="Legacy Plain logo" height="110"> <img src="legacy/cyber/cyber-circle-1024x1024.png" alt="Legacy Cyber logo" height="110">
 
 ## Exclusive avatars
 
-Each collection keeps both shapes together. Files ending in `-square.svg` have a full background. Files ending in `-circle.svg` have transparent space around the artwork.
+Choose a preview to open its square SVG. Circular SVGs are included in the release ZIP and can be generated with `--shape circle`.
 
-- **Amber Cut** is an edition with faceted eyes and a bolder smile. [Square](exclusives/random/amber-cut-square.svg) · [Circle](exclusives/random/amber-cut-circle.svg)
-- The [GitHub collection](exclusives/github/) has four avatars inspired by contributions, pull requests, merges, and the Octocat.
-- The [Emotions collection](exclusives/emotions/) has ten expressions, from Wink to Split Mood.
+### Arcade
 
-<img src="exclusives/random/amber-cut-circle.svg" alt="Amber Cut avatar" width="96"> <img src="exclusives/github/octo-cut-circle.svg" alt="Octo Cut avatar with a green outline" width="96"> <img src="exclusives/emotions/wow-circle.svg" alt="WOW avatar with wide cyan eyes" width="96">
+<a href="exclusives/arcade/8-bit-square.svg"><img src="exclusives/arcade/8-bit-square.svg" alt="8-Bit" width="88"></a>
+<a href="exclusives/arcade/pinball-square.svg"><img src="exclusives/arcade/pinball-square.svg" alt="Pinball" width="88"></a>
+<a href="exclusives/arcade/boss-phase-square.svg"><img src="exclusives/arcade/boss-phase-square.svg" alt="Boss Phase" width="88"></a>
+<a href="exclusives/arcade/extra-life-square.svg"><img src="exclusives/arcade/extra-life-square.svg" alt="Extra Life" width="88"></a>
+<a href="exclusives/arcade/insert-coin-square.svg"><img src="exclusives/arcade/insert-coin-square.svg" alt="Insert Coin" width="88"></a>
+
+### GitHub
+
+<a href="exclusives/github/contribution-mask-square.svg"><img src="exclusives/github/contribution-mask-square.svg" alt="Contribution Mask" width="88"></a>
+<a href="exclusives/github/pull-request-square.svg"><img src="exclusives/github/pull-request-square.svg" alt="Pull Request" width="88"></a>
+<a href="exclusives/github/merge-eyes-square.svg"><img src="exclusives/github/merge-eyes-square.svg" alt="Merge Eyes" width="88"></a>
+<a href="exclusives/github/octo-cut-square.svg"><img src="exclusives/github/octo-cut-square.svg" alt="Octo Cut" width="88"></a>
+
+### Emotions
+
+<a href="exclusives/emotions/wink-square.svg"><img src="exclusives/emotions/wink-square.svg" alt="Wink" width="88"></a>
+<a href="exclusives/emotions/side-eye-square.svg"><img src="exclusives/emotions/side-eye-square.svg" alt="Side Eye" width="88"></a>
+<a href="exclusives/emotions/wow-square.svg"><img src="exclusives/emotions/wow-square.svg" alt="WOW" width="88"></a>
+<a href="exclusives/emotions/lol-square.svg"><img src="exclusives/emotions/lol-square.svg" alt="LOL" width="88"></a>
+<a href="exclusives/emotions/starstruck-square.svg"><img src="exclusives/emotions/starstruck-square.svg" alt="Starstruck" width="88"></a>
+
+<a href="exclusives/emotions/sleep-mode-square.svg"><img src="exclusives/emotions/sleep-mode-square.svg" alt="Sleep Mode" width="88"></a>
+<a href="exclusives/emotions/hypno-square.svg"><img src="exclusives/emotions/hypno-square.svg" alt="Hypno" width="88"></a>
+<a href="exclusives/emotions/melt-square.svg"><img src="exclusives/emotions/melt-square.svg" alt="Melt" width="88"></a>
+<a href="exclusives/emotions/glitch-square.svg"><img src="exclusives/emotions/glitch-square.svg" alt="Glitch" width="88"></a>
+<a href="exclusives/emotions/split-mood-square.svg"><img src="exclusives/emotions/split-mood-square.svg" alt="Split Mood" width="88"></a>
+
+### Amber Cut
+
+<a href="exclusives/random/amber-cut-square.svg"><img src="exclusives/random/amber-cut-square.svg" alt="Amber Cut" width="88"></a>
 
 ## Downloads
 
@@ -34,7 +61,7 @@ python build.py --dry-run
 python build.py --zip
 ```
 
-The full build writes 450 mask variants to `dist/mask/`. With `--zip`, it creates `dist/identity-v1.1.1.zip` with the generated variants under `mask/` and all 30 exclusive SVGs under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
+The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v1.2.0.zip` with those masks under `mask/` and both square and circle SVGs for all 20 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
 
 Filter the build by face color, background, shape, format, or raster size. For example, this command builds a transparent Amber avatar in PNG and WebP at 1024 × 1024 pixels.
 
@@ -42,4 +69,14 @@ Filter the build by face color, background, shape, format, or raster size. For e
 python build.py --face A --background 0 --shape circle --size 1024 --format png --format webp
 ```
 
-Edit [identity.json](identity.json) to change the palette or raster sizes, then run `python build.py --write-docs` to update the [mask reference](docs/mask.md).
+Edit [identity.json](identity.json) to change the palette or raster sizes. Run `python build.py --write-docs` to update the [mask reference](docs/mask.md) and `python build.py --write-gallery` to regenerate the [color gallery](mask/colors/) from the current mask and palette.
+
+### Export an exclusive avatar
+
+Run `python build.py --list-exclusives` to see the available IDs. Pass a full ID like `arcade/8-bit` or a unique name like `8-bit` to `--exclusive`. Customized exclusive exports run on demand and go under `dist/exclusives/<category>/<format>/`.
+
+```sh
+python build.py --exclusive arcade/8-bit --size 256 --format webp --shape circle --background 0
+```
+
+This writes `dist/exclusives/arcade/webp/8-bit-transparent-circle-256x256.webp`. The default export is the square SVG with its original background and dimensions. Choose `--background 0` for transparency, `1` for Obsidian, `2` for Midnight, or `original` for the avatar's default background. Octo Cut's default circle keeps the area outside its silhouette transparent. Exclusive exports accept any positive pixel size. PNG and WebP use the configured raster sizes when `--size` is omitted. Repeat `--size`, `--format`, `--shape`, or `--background` for multiple outputs. Add `--dry-run` to list the planned files without writing them.
