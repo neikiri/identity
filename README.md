@@ -1,6 +1,6 @@
 # Neikiri Identity
 
-Logos and profile images for Neikiri. Current version **v2.3.0** adds the [Materials collection](#materials).
+Logos and profile images for Neikiri. Current version **v2.4.0** adds the [Machina collection](#machina).
 
 <img src="sources/mask.svg" alt="White Neikiri mask on a black background" width="220">
 
@@ -14,6 +14,14 @@ Logos and profile images for Neikiri. Current version **v2.3.0** adds the [Mater
 ## Exclusive avatars
 
 Choose a preview to open its square SVG. Circular SVGs are included in the release ZIP and can be generated with `--shape circle`.
+
+### Machina
+
+<a href="exclusives/machina/gearbox-square.svg"><img src="exclusives/machina/gearbox-square.svg" alt="Gearbox" width="88"></a>
+<a href="exclusives/machina/piston-square.svg"><img src="exclusives/machina/piston-square.svg" alt="Piston" width="88"></a>
+<a href="exclusives/machina/vacuum-tube-square.svg"><img src="exclusives/machina/vacuum-tube-square.svg" alt="Vacuum Tube" width="88"></a>
+<a href="exclusives/machina/circuit-board-square.svg"><img src="exclusives/machina/circuit-board-square.svg" alt="Circuit Board" width="88"></a>
+<a href="exclusives/machina/switchboard-square.svg"><img src="exclusives/machina/switchboard-square.svg" alt="Switchboard" width="88"></a>
 
 ### Materials
 
@@ -125,7 +133,7 @@ python build.py --dry-run
 python build.py --zip
 ```
 
-The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v2.3.0.zip` with those masks under `mask/` and both square and circle SVGs for all 60 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
+The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v2.4.0.zip` with those masks under `mask/` and both square and circle SVGs for all 65 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
 
 Filter the build by face color, background, shape, format, or raster size. For example, this command builds a transparent Amber avatar in PNG and WebP at 1024 × 1024 pixels.
 

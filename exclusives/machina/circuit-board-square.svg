@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="circuit-board-title">
+  <title id="circuit-board-title">Neikiri Circuit Board</title>
+  <desc>A jade printed circuit board with solder-pad eyes and gold traces routed into a grin.</desc>
+  <defs>
+    <linearGradient id="circuit-board-mask" x1="13%" y1="8%" x2="95%" y2="100%">
+      <stop stop-color="#278873"/>
+      <stop offset="0.5" stop-color="#1D6A62"/>
+      <stop offset="1" stop-color="#154649"/>
+    </linearGradient>
+    <linearGradient id="circuit-board-gold" x1="5%" y1="0%" x2="88%" y2="100%">
+      <stop stop-color="#FFEDB6"/>
+      <stop offset="1" stop-color="#D39A5B"/>
+    </linearGradient>
+  </defs>
+  <rect id="background" width="1000" height="1000" fill="#10292B"/>
+  <path fill="#15403D" d="M 165 411 L 236 293 L 345 206 H 653 L 764 293 L 835 411 L 815 568
+    L 706 688 L 632 725 L 582 809 H 418 L 368 725 L 294 688 L 185 568 Z"/>
+  <path fill="url(#circuit-board-mask)" stroke="#49AB8D" stroke-linejoin="round" stroke-width="9" d="M 165 389 L 236 278 L 345 194 H 653
+    L 764 278 L 835 389 L 815 549 L 706 667 L 620 714 L 576 794 H 424 L 380 714 L 294 667 L 185 549 Z"/>
+  <path fill="none" stroke="#42967C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" d="M 211 458 V 529 L 319 637 L 391 644 L 421 674
+    M 789 458 V 529 L 681 637 L 609 644 L 579 674 M 271 306 L 371 223 H 442 L 465 246
+    M 729 306 L 629 223 H 558 L 535 246 M 226 487 L 262 523 V 550 L 339 627 M 774 487 L 738 523 V 550 L 661 627"/>
+  <path fill="none" stroke="#C8ECD2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" d="M 237 361 L 298 309 H 380 L 430 350
+    M 763 361 L 702 309 H 620 L 570 350"/>
+  <path fill="#103E3E" d="M 228 390 L 326 371 L 411 429 L 465 494 L 445 545 H 357 L 270 506 Z
+    M 772 390 L 674 371 L 589 429 L 535 494 L 555 545 H 643 L 730 506 Z"/>
+  <path fill="none" stroke="url(#circuit-board-gold)" stroke-width="17" stroke-linejoin="round" d="M 254 400 H 319 L 420 476
+    M 273 438 H 321 L 406 503 H 445 M 292 478 H 327 L 380 522
+    M 746 400 H 681 L 580 476 M 727 438 H 679 L 594 503 H 555 M 708 478 H 673 L 620 522"/>
+  <g fill="#173C3F" stroke="#F2D19A" stroke-width="13">
+    <circle cx="253" cy="400" r="13"/>
+    <circle cx="274" cy="438" r="13"/>
+    <circle cx="295" cy="478" r="13"/>
+    <circle cx="747" cy="400" r="13"/>
+    <circle cx="726" cy="438" r="13"/>
+    <circle cx="705" cy="478" r="13"/>
+  </g>
+  <path fill="#153A3C" stroke="#86C4A5" stroke-width="8" d="M 475 315 H 525 L 539 331 V 410 L 525 426 H 475 L 461 410 V 331 Z"/>
+  <path fill="none" stroke="#D3CF9C" stroke-width="8" d="M 451 341 H 461 M 451 364 H 461 M 451 387 H 461 M 539 341 H 549 M 539 364 H 549 M 539 387 H 549"/>
+  <path fill="none" stroke="url(#circuit-board-gold)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" d="M 331 569
+    L 427 635 H 573 L 669 569 M 350 612 L 433 675 H 567 L 650 612 M 386 670 L 451 718 H 549 L 614 670"/>
+  <g fill="#163D3F" stroke="#F0CA8C" stroke-width="12">
+    <circle cx="331" cy="569" r="13"/>
+    <circle cx="669" cy="569" r="13"/>
+    <circle cx="350" cy="612" r="10"/>
+    <circle cx="650" cy="612" r="10"/>
+  </g>
+  <path fill="#D9AC67" d="M 443 749 H 464 V 788 H 443 Z M 474 749 H 495 V 788 H 474 Z
+    M 505 749 H 526 V 788 H 505 Z M 536 749 H 557 V 788 H 536 Z"/>
+</svg>
