@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="8-bit-title" data-original-background="#080E1A">
+  <title id="8-bit-title">Neikiri 8-Bit</title>
+  <defs>
+    <path id="pixel-brow" d="M 180 180 H 300 V 220 H 380 V 260 H 420 V 300 H 340 V 260 H 260 V 220 H 180 Z"/>
+    <g id="pixel-eye">
+      <path d="M 140 340 H 260 V 380 H 340 V 420 H 380 V 460 H 420 V 540 H 460 V 620 H 420 V 660 H 300 V 620 H 220 V 580 H 180 V 540 H 140 V 460 H 100 V 380 H 140 Z"/>
+      <path fill="#78A900" d="M 140 460 H 180 V 540 H 220 V 580 H 300 V 620 H 420 V 660 H 300 V 620 H 220 V 580 H 180 V 540 H 140 Z"/>
+      <path fill="#E7FF9B" d="M 180 380 H 260 V 420 H 180 Z"/>
+    </g>
+  </defs>
+  <g fill="#B4F000">
+    <use xlink:href="#pixel-brow"/>
+    <use xlink:href="#pixel-brow" transform="translate(1000 0) scale(-1 1)"/>
+    <use xlink:href="#pixel-eye"/>
+    <use xlink:href="#pixel-eye" transform="translate(1000 0) scale(-1 1)"/>
+    <path d="M 300 740 H 380 V 780 H 460 V 820 H 540 V 780 H 620 V 740 H 700 V 820 H 660 V 860 H 580 V 900 H 420 V 860 H 340 V 820 H 300 Z"/>
+  </g>
+</svg>

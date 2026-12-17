@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="contribution-title" data-original-background="#0B0D12">
+  <title id="contribution-title">Neikiri Contribution Mask</title>
+  <defs>
+    <path id="contribution-eye" d="M 53 284
+      C 151 280 224 301 292 345
+      C 359 389 405 451 427 518
+      C 440 556 444 598 440 631
+      L 410 668
+      C 308 680 216 652 141 582
+      C 69 515 32 435 32 344
+      C 32 327 33 313 36 301 Z"/>
+    <path id="contribution-brow" d="M 162 106
+      C 271 106 371 161 425 247
+      L 438 269
+      C 445 281 438 291 427 287
+      L 407 275
+      C 329 212 251 177 155 141
+      C 135 133 141 106 162 106 Z"/>
+    <rect id="contribution-cell" width="28" height="28" rx="4"/>
+    <pattern id="contribution-grid" width="36" height="34" patternUnits="userSpaceOnUse">
+      <use xlink:href="#contribution-cell" fill="#183426"/>
+    </pattern>
+  </defs>
+  <g transform="translate(60 94) scale(0.88)">
+    <g fill="#FFB800">
+      <use xlink:href="#contribution-eye"/>
+      <use xlink:href="#contribution-eye" transform="matrix(-1 0 0 1 1000 0)"/>
+      <use xlink:href="#contribution-brow"/>
+      <use xlink:href="#contribution-brow" transform="matrix(-1 0 0 1 1000 0)"/>
+    </g>
+    <g transform="translate(306 718)">
+      <rect width="388" height="232" fill="url(#contribution-grid)"/>
+      <g fill="#176342">
+        <use xlink:href="#contribution-cell" x="36" y="34"/>
+        <use xlink:href="#contribution-cell" x="288" y="34"/>
+        <use xlink:href="#contribution-cell" x="108" y="68"/>
+        <use xlink:href="#contribution-cell" x="252" y="68"/>
+        <use xlink:href="#contribution-cell" x="144" y="102"/>
+        <use xlink:href="#contribution-cell" x="216" y="102"/>
+        <use xlink:href="#contribution-cell" x="36" y="136"/>
+        <use xlink:href="#contribution-cell" x="324" y="136"/>
+        <use xlink:href="#contribution-cell" x="72" y="170"/>
+        <use xlink:href="#contribution-cell" x="288" y="170"/>
+        <use xlink:href="#contribution-cell" x="108" y="204"/>
+        <use xlink:href="#contribution-cell" x="216" y="204"/>
+      </g>
+      <g fill="#00A85B">
+        <use xlink:href="#contribution-cell" y="34"/>
+        <use xlink:href="#contribution-cell" x="360" y="34"/>
+        <use xlink:href="#contribution-cell" y="68"/>
+        <use xlink:href="#contribution-cell" x="360" y="68"/>
+        <use xlink:href="#contribution-cell" x="72" y="102"/>
+        <use xlink:href="#contribution-cell" x="288" y="102"/>
+        <use xlink:href="#contribution-cell" x="144" y="136"/>
+        <use xlink:href="#contribution-cell" x="216" y="136"/>
+        <use xlink:href="#contribution-cell" x="144" y="204"/>
+        <use xlink:href="#contribution-cell" x="180" y="204"/>
+      </g>
+      <g fill="#00D66B">
+        <use xlink:href="#contribution-cell" x="36" y="102"/>
+        <use xlink:href="#contribution-cell" x="324" y="102"/>
+        <use xlink:href="#contribution-cell" x="72" y="136"/>
+        <use xlink:href="#contribution-cell" x="288" y="136"/>
+        <use xlink:href="#contribution-cell" x="108" y="170"/>
+        <use xlink:href="#contribution-cell" x="252" y="170"/>
+      </g>
+      <g fill="#69F2A5">
+        <use xlink:href="#contribution-cell" x="144" y="170"/>
+        <use xlink:href="#contribution-cell" x="180" y="170"/>
+        <use xlink:href="#contribution-cell" x="216" y="170"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -16,6 +16,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parent
 EXCLUSIVES = ROOT / "exclusives"
+EXCLUSIVE_SOURCE_SUFFIX = "-transparent.svg"
 COLOR_GALLERY = ROOT / "mask" / "colors"
 SVG_NS = "http://www.w3.org/2000/svg"
 XLINK_NS = "http://www.w3.org/1999/xlink"
@@ -51,8 +52,8 @@ class Frame:
 
 def find_exclusives() -> dict[str, Path]:
     return {
-        path.relative_to(EXCLUSIVES).as_posix().removesuffix("-square.svg"): path
-        for path in sorted(EXCLUSIVES.rglob("*-square.svg"))
+        path.relative_to(EXCLUSIVES).as_posix().removesuffix(EXCLUSIVE_SOURCE_SUFFIX): path
+        for path in sorted(EXCLUSIVES.rglob(f"*{EXCLUSIVE_SOURCE_SUFFIX}"))
         if path.is_file()
     }
 
@@ -107,16 +108,17 @@ def mask_stem(config: dict, face: str, background: str, shape: str) -> str:
 
 def plan_exports(
     config: dict, args: argparse.Namespace, exclusive: str | None = None, frame: Frame | None = None,
+    *, full_build: bool = False,
 ) -> list[Export]:
     if exclusive is None:
         faces = args.face or config["face_colors"]
-        backgrounds = args.background or config["background_colors"]
+        backgrounds = args.background or (config["background_colors"] if full_build else ["0"])
         shapes = args.shape or config["shapes"]
         formats = args.format or config["formats"]
         vector_sizes = [None]
     else:
         faces = [exclusive]
-        backgrounds = args.background or ["original"]
+        backgrounds = args.background or ["0"]
         shapes = args.shape or ["square"]
         formats = args.format or ["svg"]
         vector_sizes = args.size or [None]
@@ -134,11 +136,14 @@ def plan_exports(
         else:
             avatar = Path(exclusive)
             folder = Path("exclusives", avatar.parent)
-            background_suffix = ""
-            if background != "original":
-                background_name = palette_color(config["background_colors"], background)["name"]
-                background_suffix = f"-{slug(background_name)}"
-            stem = f"{avatar.name}{background_suffix}-{shape}"
+            if background == "0" and shape == "square":
+                stem = f"{avatar.name}-transparent"
+            else:
+                background_suffix = ""
+                if args.background and background != "original":
+                    background_name = palette_color(config["background_colors"], background)["name"]
+                    background_suffix = f"-{slug(background_name)}"
+                stem = f"{avatar.name}{background_suffix}-{shape}"
         if frame is not None:
             stem += frame.suffix
         for size, fmt in outputs:
@@ -151,6 +156,32 @@ def plan_exports(
 def circle_geometry(root: ET.Element) -> dict[str, str]:
     x, y, width, height = map(float, root.attrib["viewBox"].split())
     return {"cx": f"{x + width / 2:g}", "cy": f"{y + height / 2:g}", "r": f"{min(width, height) / 2:g}"}
+
+
+def view_box_bounds(root: ET.Element) -> dict[str, str]:
+    return dict(zip(("x", "y", "width", "height"), root.attrib["viewBox"].split()))
+
+
+def background_plate(root: ET.Element) -> ET.Element | None:
+    plate = root.find("./*[@id='background']")
+    if plate is not None:
+        return plate
+
+    # Older exclusive sources leave the full-size rectangle unlabelled.
+    bounds = view_box_bounds(root)
+    return next(
+        (rect for rect in root.findall(f"{{{SVG_NS}}}rect")
+         if all(rect.get(attr, "0") == value for attr, value in bounds.items())),
+        None,
+    )
+
+
+def set_background(root: ET.Element, plate: ET.Element | None, color: str | None, shape: str) -> None:
+    if plate is not None:
+        root.remove(plate)
+    if color is not None:
+        name, bounds = ("circle", circle_geometry(root)) if shape == "circle" else ("rect", view_box_bounds(root))
+        root.insert(0, ET.Element(f"{{{SVG_NS}}}{name}", {**bounds, "fill": color}))
 
 
 def add_frame(root: ET.Element, frame: Frame) -> None:
@@ -173,18 +204,17 @@ def add_frame(root: ET.Element, frame: Frame) -> None:
 def mask_svg(config: dict, face: str, background: str, shape: str) -> ET.ElementTree:
     document = ET.parse(ROOT / "sources" / "mask.svg")
     root = document.getroot()
-    rect = root.find(f"{{{SVG_NS}}}rect[@id='background']")
     face_group = root.find(f"{{{SVG_NS}}}g[@id='face']")
     defs = root.find(f"{{{SVG_NS}}}defs")
-    if rect is None or face_group is None or defs is None:
-        raise ValueError("sources/mask.svg must contain the background, face, and defs elements.")
+    if face_group is None or defs is None:
+        raise ValueError("sources/mask.svg must contain the face and defs elements.")
 
     face_group.set("fill", palette_color(config["face_colors"], face)["hex"])
     background_color = palette_color(config["background_colors"], background)["hex"]
-    if background_color is None:
-        root.remove(rect)
-    else:
-        rect.set("fill", background_color)
+    set_background(root, background_plate(root), background_color, shape)
+    outline = face_group.find("./*[@id='face-outline']")
+    if background_color is not None and outline is not None:
+        face_group.remove(outline)
 
     if shape == "circle":
         clip = ET.SubElement(defs, f"{{{SVG_NS}}}clipPath", {
@@ -193,9 +223,6 @@ def mask_svg(config: dict, face: str, background: str, shape: str) -> ET.Element
         })
         ET.SubElement(clip, f"{{{SVG_NS}}}circle", circle_geometry(root))
         group = ET.SubElement(root, f"{{{SVG_NS}}}g", {"clip-path": "url(#avatar-circle)"})
-        if background_color is not None:
-            root.remove(rect)
-            group.append(rect)
         root.remove(face_group)
         group.append(face_group)
 
@@ -205,39 +232,22 @@ def mask_svg(config: dict, face: str, background: str, shape: str) -> ET.Element
 
 def exclusive_svg(config: dict, source: Path, background: str, shape: str) -> ET.ElementTree:
     document = ET.parse(source)
-    if background == "original" and shape == "square":
-        return document
-
     root = document.getroot()
-    bounds = dict(zip(("x", "y", "width", "height"), root.attrib["viewBox"].split()))
-    plate = root.find("./*[@id='background']")
-    if plate is None:
-        # Older avatars leave the full-size background unlabelled.
-        for candidate in root.findall(f"{{{SVG_NS}}}rect"):
-            if all(candidate.get(attr, "0") == value for attr, value in bounds.items()):
-                plate = candidate
-                break
-
+    plate = background_plate(root)
     if background == "original":
-        color = None
-        if plate is not None and plate.get("data-circle-background") != "transparent":
+        if plate is not None and shape == "square":
+            return document
+        circle_background = root.get("data-circle-background")
+        color = root.get("data-original-background")
+        if plate is not None:
+            circle_background = plate.get("data-circle-background", circle_background)
             color = plate.get("fill")
+        if shape == "circle" and circle_background == "transparent":
+            color = None
     else:
         color = palette_color(config["background_colors"], background)["hex"]
 
-    if color is None:
-        if plate is not None:
-            root.remove(plate)
-    else:
-        if plate is None:
-            plate = ET.Element(f"{{{SVG_NS}}}rect", bounds)
-            root.insert(0, plate)
-        if shape == "circle":
-            plate.tag = f"{{{SVG_NS}}}circle"
-            plate.attrib.clear()
-            plate.attrib.update(circle_geometry(root))
-        plate.set("fill", color)
-
+    set_background(root, plate, color, shape)
     ET.indent(document, space="  ")
     return document
 
@@ -293,8 +303,8 @@ def write_color_gallery(config: dict) -> Path:
     COLOR_GALLERY.mkdir(parents=True, exist_ok=True)
     images = []
     for code, color in config["face_colors"].items():
-        filename = f"{mask_stem(config, code, '1', 'square')}.svg"
-        document = mask_svg(config, code, "1", "square")
+        filename = f"{mask_stem(config, code, '0', 'square')}.svg"
+        document = mask_svg(config, code, "0", "square")
         image = ET.tostring(document.getroot(), encoding="utf-8", xml_declaration=True)
         (COLOR_GALLERY / filename).write_bytes(image)
         images.append((color["name"], filename))
@@ -302,7 +312,7 @@ def write_color_gallery(config: dict) -> Path:
     lines = [
         "# Mask colors",
         "",
-        "Choose a color to open its square SVG on Obsidian. See the [mask reference](../../docs/mask.md) for all export options.",
+        "Choose a color to open its transparent square SVG. See the [mask reference](../../docs/mask.md) for all export options.",
         "",
     ]
     for start in range(0, len(images), 5):
@@ -376,7 +386,7 @@ def write_reference(config: dict) -> Path:
         "as a percentage of the image width. The default is `2`. Use `0` to reach the crop edge.",
         "An inset other than `2` adds a suffix such as `-inset-0.5pct` to the filename.",
         "",
-        "The [color gallery](../mask/colors/) has a square SVG on Obsidian for each palette color.",
+        "The [color gallery](../mask/colors/) has a transparent square SVG for each palette color.",
         "See the [frame gallery](../frames/) for examples and build commands.",
         "",
     ])
@@ -401,7 +411,7 @@ def main() -> None:
     parser.add_argument(
         "--background", metavar="CODE|HEX|original", action="append",
         type=lambda value: parse_palette_color(value, config["background_colors"], allow_original=True),
-        help="background palette code or RGB HEX color, repeatable; original is exclusive-only",
+        help="background palette code or RGB HEX color, repeatable (filtered exports default to transparent); original is exclusive-only",
     )
     parser.add_argument("--shape", choices=config["shapes"], action="append", help="shape, repeatable")
     parser.add_argument("--format", choices=config["formats"], action="append", help="file format, repeatable")
@@ -488,7 +498,7 @@ def main() -> None:
             sizes = ", ".join(map(str, config["raster_sizes"]))
             parser.error(f"mask sizes must be one of {sizes}")
 
-    exports = plan_exports(config, args, exclusive_id, frame)
+    exports = plan_exports(config, args, exclusive_id, frame, full_build=not has_filters)
     output = args.output_dir.resolve()
     archive_name = f"identity-{version}.zip"
     if args.dry_run:
@@ -513,8 +523,8 @@ def main() -> None:
                     for item in exports:
                         archive.write(stage / item.path, item.path.as_posix())
                     for name, source in find_exclusives().items():
-                        archive.write(source, f"exclusives/{name}-square.svg")
-                        circle = exclusive_svg(config, source, "original", "circle")
+                        archive.write(source, f"exclusives/{name}{EXCLUSIVE_SOURCE_SUFFIX}")
+                        circle = exclusive_svg(config, source, "0", "circle")
                         archive.writestr(
                             f"exclusives/{name}-circle.svg",
                             ET.tostring(circle.getroot(), encoding="utf-8", xml_declaration=True),

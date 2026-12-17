@@ -1,124 +1,124 @@
 # Neikiri Identity
 
-Logos and profile images for Neikiri. Current version **v2.4.0** adds the [Machina collection](#machina).
+Logos and profile images for Neikiri. In **v2.5.0**, the current Mask artwork and all [exclusive avatars](#exclusive-avatars) have transparent backgrounds. Colored backgrounds are available at [export time](#build-locally).
 
-<img src="sources/mask.svg" alt="White Neikiri mask on a black background" width="220">
+<img src="sources/mask.svg" alt="White Neikiri mask on a transparent background" width="220">
 
 ## Logos
 
-- **Mask** is the current logo. The [source SVG](sources/mask.svg) is white on black and uses the broader Amber Cut smile for better legibility at avatar sizes. Choose any of the 15 face colors in the [SVG color gallery](mask/colors/) or see the [mask reference](docs/mask.md) for all export options.
+- **Mask** is the current logo. The [source SVG](sources/mask.svg) is a white mask on a transparent background with the broader Amber Cut smile for legibility at avatar sizes. Choose any of the 15 face colors in the [SVG color gallery](mask/colors/) or see the [mask reference](docs/mask.md) for all export options.
 - **Plain** and **Cyber** are earlier logos. The original assets are available in [legacy](legacy/).
 
 <img src="legacy/plain/plain-1000x1336.png" alt="Legacy Plain logo" height="110"> <img src="legacy/cyber/cyber-circle-1024x1024.png" alt="Legacy Cyber logo" height="110">
 
 ## Exclusive avatars
 
-Choose a preview to open its square SVG. Circular SVGs are included in the release ZIP and can be generated with `--shape circle`.
+Choose a preview to open its transparent square SVG. The build ZIP names transparent square files `<name>-transparent.svg` and circular files `<name>-circle.svg`. Use `--shape circle` to export the circular version.
 
 ### Machina
 
-<a href="exclusives/machina/gearbox-square.svg"><img src="exclusives/machina/gearbox-square.svg" alt="Gearbox" width="88"></a>
-<a href="exclusives/machina/piston-square.svg"><img src="exclusives/machina/piston-square.svg" alt="Piston" width="88"></a>
-<a href="exclusives/machina/vacuum-tube-square.svg"><img src="exclusives/machina/vacuum-tube-square.svg" alt="Vacuum Tube" width="88"></a>
-<a href="exclusives/machina/circuit-board-square.svg"><img src="exclusives/machina/circuit-board-square.svg" alt="Circuit Board" width="88"></a>
-<a href="exclusives/machina/switchboard-square.svg"><img src="exclusives/machina/switchboard-square.svg" alt="Switchboard" width="88"></a>
+<a href="exclusives/machina/gearbox-transparent.svg"><img src="exclusives/machina/gearbox-transparent.svg" alt="Gearbox" width="88"></a>
+<a href="exclusives/machina/piston-transparent.svg"><img src="exclusives/machina/piston-transparent.svg" alt="Piston" width="88"></a>
+<a href="exclusives/machina/vacuum-tube-transparent.svg"><img src="exclusives/machina/vacuum-tube-transparent.svg" alt="Vacuum Tube" width="88"></a>
+<a href="exclusives/machina/circuit-board-transparent.svg"><img src="exclusives/machina/circuit-board-transparent.svg" alt="Circuit Board" width="88"></a>
+<a href="exclusives/machina/switchboard-transparent.svg"><img src="exclusives/machina/switchboard-transparent.svg" alt="Switchboard" width="88"></a>
 
 ### Materials
 
-<a href="exclusives/materials/embroidery-square.svg"><img src="exclusives/materials/embroidery-square.svg" alt="Embroidery" width="88"></a>
-<a href="exclusives/materials/carved-wood-square.svg"><img src="exclusives/materials/carved-wood-square.svg" alt="Carved Wood" width="88"></a>
-<a href="exclusives/materials/folded-paper-square.svg"><img src="exclusives/materials/folded-paper-square.svg" alt="Folded Paper" width="88"></a>
-<a href="exclusives/materials/glazed-clay-square.svg"><img src="exclusives/materials/glazed-clay-square.svg" alt="Glazed Clay" width="88"></a>
-<a href="exclusives/materials/hammered-copper-square.svg"><img src="exclusives/materials/hammered-copper-square.svg" alt="Hammered Copper" width="88"></a>
+<a href="exclusives/materials/embroidery-transparent.svg"><img src="exclusives/materials/embroidery-transparent.svg" alt="Embroidery" width="88"></a>
+<a href="exclusives/materials/carved-wood-transparent.svg"><img src="exclusives/materials/carved-wood-transparent.svg" alt="Carved Wood" width="88"></a>
+<a href="exclusives/materials/folded-paper-transparent.svg"><img src="exclusives/materials/folded-paper-transparent.svg" alt="Folded Paper" width="88"></a>
+<a href="exclusives/materials/glazed-clay-transparent.svg"><img src="exclusives/materials/glazed-clay-transparent.svg" alt="Glazed Clay" width="88"></a>
+<a href="exclusives/materials/hammered-copper-transparent.svg"><img src="exclusives/materials/hammered-copper-transparent.svg" alt="Hammered Copper" width="88"></a>
 
 ### Masquerade
 
-<a href="exclusives/masquerade/bauta-square.svg"><img src="exclusives/masquerade/bauta-square.svg" alt="Bauta" width="88"></a>
-<a href="exclusives/masquerade/harlequin-square.svg"><img src="exclusives/masquerade/harlequin-square.svg" alt="Harlequin" width="88"></a>
-<a href="exclusives/masquerade/pierrot-square.svg"><img src="exclusives/masquerade/pierrot-square.svg" alt="Pierrot" width="88"></a>
-<a href="exclusives/masquerade/jester-square.svg"><img src="exclusives/masquerade/jester-square.svg" alt="Jester" width="88"></a>
-<a href="exclusives/masquerade/marionette-square.svg"><img src="exclusives/masquerade/marionette-square.svg" alt="Marionette" width="88"></a>
+<a href="exclusives/masquerade/bauta-transparent.svg"><img src="exclusives/masquerade/bauta-transparent.svg" alt="Bauta" width="88"></a>
+<a href="exclusives/masquerade/harlequin-transparent.svg"><img src="exclusives/masquerade/harlequin-transparent.svg" alt="Harlequin" width="88"></a>
+<a href="exclusives/masquerade/pierrot-transparent.svg"><img src="exclusives/masquerade/pierrot-transparent.svg" alt="Pierrot" width="88"></a>
+<a href="exclusives/masquerade/jester-transparent.svg"><img src="exclusives/masquerade/jester-transparent.svg" alt="Jester" width="88"></a>
+<a href="exclusives/masquerade/marionette-transparent.svg"><img src="exclusives/masquerade/marionette-transparent.svg" alt="Marionette" width="88"></a>
 
 ### Sound
 
-<a href="exclusives/sound/vinyl-groove-square.svg"><img src="exclusives/sound/vinyl-groove-square.svg" alt="Vinyl Groove" width="88"></a>
-<a href="exclusives/sound/cassette-loop-square.svg"><img src="exclusives/sound/cassette-loop-square.svg" alt="Cassette Loop" width="88"></a>
-<a href="exclusives/sound/bass-driver-square.svg"><img src="exclusives/sound/bass-driver-square.svg" alt="Bass Driver" width="88"></a>
-<a href="exclusives/sound/waveform-square.svg"><img src="exclusives/sound/waveform-square.svg" alt="Waveform" width="88"></a>
-<a href="exclusives/sound/tuning-fork-square.svg"><img src="exclusives/sound/tuning-fork-square.svg" alt="Tuning Fork" width="88"></a>
+<a href="exclusives/sound/vinyl-groove-transparent.svg"><img src="exclusives/sound/vinyl-groove-transparent.svg" alt="Vinyl Groove" width="88"></a>
+<a href="exclusives/sound/cassette-loop-transparent.svg"><img src="exclusives/sound/cassette-loop-transparent.svg" alt="Cassette Loop" width="88"></a>
+<a href="exclusives/sound/bass-driver-transparent.svg"><img src="exclusives/sound/bass-driver-transparent.svg" alt="Bass Driver" width="88"></a>
+<a href="exclusives/sound/waveform-transparent.svg"><img src="exclusives/sound/waveform-transparent.svg" alt="Waveform" width="88"></a>
+<a href="exclusives/sound/tuning-fork-transparent.svg"><img src="exclusives/sound/tuning-fork-transparent.svg" alt="Tuning Fork" width="88"></a>
 
 ### Chaos
 
-<a href="exclusives/chaos/faultline-square.svg"><img src="exclusives/chaos/faultline-square.svg" alt="Faultline" width="88"></a>
-<a href="exclusives/chaos/ink-spill-square.svg"><img src="exclusives/chaos/ink-spill-square.svg" alt="Ink Spill" width="88"></a>
-<a href="exclusives/chaos/misprint-square.svg"><img src="exclusives/chaos/misprint-square.svg" alt="Misprint" width="88"></a>
-<a href="exclusives/chaos/ricochet-square.svg"><img src="exclusives/chaos/ricochet-square.svg" alt="Ricochet" width="88"></a>
-<a href="exclusives/chaos/tangle-square.svg"><img src="exclusives/chaos/tangle-square.svg" alt="Tangle" width="88"></a>
+<a href="exclusives/chaos/faultline-transparent.svg"><img src="exclusives/chaos/faultline-transparent.svg" alt="Faultline" width="88"></a>
+<a href="exclusives/chaos/ink-spill-transparent.svg"><img src="exclusives/chaos/ink-spill-transparent.svg" alt="Ink Spill" width="88"></a>
+<a href="exclusives/chaos/misprint-transparent.svg"><img src="exclusives/chaos/misprint-transparent.svg" alt="Misprint" width="88"></a>
+<a href="exclusives/chaos/ricochet-transparent.svg"><img src="exclusives/chaos/ricochet-transparent.svg" alt="Ricochet" width="88"></a>
+<a href="exclusives/chaos/tangle-transparent.svg"><img src="exclusives/chaos/tangle-transparent.svg" alt="Tangle" width="88"></a>
 
 ### Elements
 
-<a href="exclusives/elements/ember-square.svg"><img src="exclusives/elements/ember-square.svg" alt="Ember" width="88"></a>
-<a href="exclusives/elements/frost-square.svg"><img src="exclusives/elements/frost-square.svg" alt="Frost" width="88"></a>
-<a href="exclusives/elements/storm-square.svg"><img src="exclusives/elements/storm-square.svg" alt="Storm" width="88"></a>
-<a href="exclusives/elements/tide-square.svg"><img src="exclusives/elements/tide-square.svg" alt="Tide" width="88"></a>
-<a href="exclusives/elements/overgrowth-square.svg"><img src="exclusives/elements/overgrowth-square.svg" alt="Overgrowth" width="88"></a>
+<a href="exclusives/elements/ember-transparent.svg"><img src="exclusives/elements/ember-transparent.svg" alt="Ember" width="88"></a>
+<a href="exclusives/elements/frost-transparent.svg"><img src="exclusives/elements/frost-transparent.svg" alt="Frost" width="88"></a>
+<a href="exclusives/elements/storm-transparent.svg"><img src="exclusives/elements/storm-transparent.svg" alt="Storm" width="88"></a>
+<a href="exclusives/elements/tide-transparent.svg"><img src="exclusives/elements/tide-transparent.svg" alt="Tide" width="88"></a>
+<a href="exclusives/elements/overgrowth-transparent.svg"><img src="exclusives/elements/overgrowth-transparent.svg" alt="Overgrowth" width="88"></a>
 
 ### Cosmic
 
-<a href="exclusives/cosmic/eclipse-square.svg"><img src="exclusives/cosmic/eclipse-square.svg" alt="Eclipse" width="88"></a>
-<a href="exclusives/cosmic/saturn-square.svg"><img src="exclusives/cosmic/saturn-square.svg" alt="Saturn" width="88"></a>
-<a href="exclusives/cosmic/comet-square.svg"><img src="exclusives/cosmic/comet-square.svg" alt="Comet" width="88"></a>
-<a href="exclusives/cosmic/black-hole-square.svg"><img src="exclusives/cosmic/black-hole-square.svg" alt="Black Hole" width="88"></a>
-<a href="exclusives/cosmic/constellation-square.svg"><img src="exclusives/cosmic/constellation-square.svg" alt="Constellation" width="88"></a>
+<a href="exclusives/cosmic/eclipse-transparent.svg"><img src="exclusives/cosmic/eclipse-transparent.svg" alt="Eclipse" width="88"></a>
+<a href="exclusives/cosmic/saturn-transparent.svg"><img src="exclusives/cosmic/saturn-transparent.svg" alt="Saturn" width="88"></a>
+<a href="exclusives/cosmic/comet-transparent.svg"><img src="exclusives/cosmic/comet-transparent.svg" alt="Comet" width="88"></a>
+<a href="exclusives/cosmic/black-hole-transparent.svg"><img src="exclusives/cosmic/black-hole-transparent.svg" alt="Black Hole" width="88"></a>
+<a href="exclusives/cosmic/constellation-transparent.svg"><img src="exclusives/cosmic/constellation-transparent.svg" alt="Constellation" width="88"></a>
 
 ### Arcade
 
-<a href="exclusives/arcade/8-bit-square.svg"><img src="exclusives/arcade/8-bit-square.svg" alt="8-Bit" width="88"></a>
-<a href="exclusives/arcade/pinball-square.svg"><img src="exclusives/arcade/pinball-square.svg" alt="Pinball" width="88"></a>
-<a href="exclusives/arcade/boss-phase-square.svg"><img src="exclusives/arcade/boss-phase-square.svg" alt="Boss Phase" width="88"></a>
-<a href="exclusives/arcade/extra-life-square.svg"><img src="exclusives/arcade/extra-life-square.svg" alt="Extra Life" width="88"></a>
-<a href="exclusives/arcade/insert-coin-square.svg"><img src="exclusives/arcade/insert-coin-square.svg" alt="Insert Coin" width="88"></a>
+<a href="exclusives/arcade/8-bit-transparent.svg"><img src="exclusives/arcade/8-bit-transparent.svg" alt="8-Bit" width="88"></a>
+<a href="exclusives/arcade/pinball-transparent.svg"><img src="exclusives/arcade/pinball-transparent.svg" alt="Pinball" width="88"></a>
+<a href="exclusives/arcade/boss-phase-transparent.svg"><img src="exclusives/arcade/boss-phase-transparent.svg" alt="Boss Phase" width="88"></a>
+<a href="exclusives/arcade/extra-life-transparent.svg"><img src="exclusives/arcade/extra-life-transparent.svg" alt="Extra Life" width="88"></a>
+<a href="exclusives/arcade/insert-coin-transparent.svg"><img src="exclusives/arcade/insert-coin-transparent.svg" alt="Insert Coin" width="88"></a>
 
 ### GitHub
 
-<a href="exclusives/github/contribution-mask-square.svg"><img src="exclusives/github/contribution-mask-square.svg" alt="Contribution Mask" width="88"></a>
-<a href="exclusives/github/pull-request-square.svg"><img src="exclusives/github/pull-request-square.svg" alt="Pull Request" width="88"></a>
-<a href="exclusives/github/merge-eyes-square.svg"><img src="exclusives/github/merge-eyes-square.svg" alt="Merge Eyes" width="88"></a>
-<a href="exclusives/github/octo-cut-square.svg"><img src="exclusives/github/octo-cut-square.svg" alt="Octo Cut" width="88"></a>
+<a href="exclusives/github/contribution-mask-transparent.svg"><img src="exclusives/github/contribution-mask-transparent.svg" alt="Contribution Mask" width="88"></a>
+<a href="exclusives/github/pull-request-transparent.svg"><img src="exclusives/github/pull-request-transparent.svg" alt="Pull Request" width="88"></a>
+<a href="exclusives/github/merge-eyes-transparent.svg"><img src="exclusives/github/merge-eyes-transparent.svg" alt="Merge Eyes" width="88"></a>
+<a href="exclusives/github/octo-cut-transparent.svg"><img src="exclusives/github/octo-cut-transparent.svg" alt="Octo Cut" width="88"></a>
 
 ### Emotions
 
-<a href="exclusives/emotions/wink-square.svg"><img src="exclusives/emotions/wink-square.svg" alt="Wink" width="88"></a>
-<a href="exclusives/emotions/side-eye-square.svg"><img src="exclusives/emotions/side-eye-square.svg" alt="Side Eye" width="88"></a>
-<a href="exclusives/emotions/wow-square.svg"><img src="exclusives/emotions/wow-square.svg" alt="WOW" width="88"></a>
-<a href="exclusives/emotions/lol-square.svg"><img src="exclusives/emotions/lol-square.svg" alt="LOL" width="88"></a>
-<a href="exclusives/emotions/starstruck-square.svg"><img src="exclusives/emotions/starstruck-square.svg" alt="Starstruck" width="88"></a>
+<a href="exclusives/emotions/wink-transparent.svg"><img src="exclusives/emotions/wink-transparent.svg" alt="Wink" width="88"></a>
+<a href="exclusives/emotions/side-eye-transparent.svg"><img src="exclusives/emotions/side-eye-transparent.svg" alt="Side Eye" width="88"></a>
+<a href="exclusives/emotions/wow-transparent.svg"><img src="exclusives/emotions/wow-transparent.svg" alt="WOW" width="88"></a>
+<a href="exclusives/emotions/lol-transparent.svg"><img src="exclusives/emotions/lol-transparent.svg" alt="LOL" width="88"></a>
+<a href="exclusives/emotions/starstruck-transparent.svg"><img src="exclusives/emotions/starstruck-transparent.svg" alt="Starstruck" width="88"></a>
 
-<a href="exclusives/emotions/sleep-mode-square.svg"><img src="exclusives/emotions/sleep-mode-square.svg" alt="Sleep Mode" width="88"></a>
-<a href="exclusives/emotions/hypno-square.svg"><img src="exclusives/emotions/hypno-square.svg" alt="Hypno" width="88"></a>
-<a href="exclusives/emotions/melt-square.svg"><img src="exclusives/emotions/melt-square.svg" alt="Melt" width="88"></a>
-<a href="exclusives/emotions/glitch-square.svg"><img src="exclusives/emotions/glitch-square.svg" alt="Glitch" width="88"></a>
-<a href="exclusives/emotions/split-mood-square.svg"><img src="exclusives/emotions/split-mood-square.svg" alt="Split Mood" width="88"></a>
+<a href="exclusives/emotions/sleep-mode-transparent.svg"><img src="exclusives/emotions/sleep-mode-transparent.svg" alt="Sleep Mode" width="88"></a>
+<a href="exclusives/emotions/hypno-transparent.svg"><img src="exclusives/emotions/hypno-transparent.svg" alt="Hypno" width="88"></a>
+<a href="exclusives/emotions/melt-transparent.svg"><img src="exclusives/emotions/melt-transparent.svg" alt="Melt" width="88"></a>
+<a href="exclusives/emotions/glitch-transparent.svg"><img src="exclusives/emotions/glitch-transparent.svg" alt="Glitch" width="88"></a>
+<a href="exclusives/emotions/split-mood-transparent.svg"><img src="exclusives/emotions/split-mood-transparent.svg" alt="Split Mood" width="88"></a>
 
 ### Instinct
 
-<a href="exclusives/instinct/barn-owl-square.svg"><img src="exclusives/instinct/barn-owl-square.svg" alt="Barn Owl" width="88"></a>
-<a href="exclusives/instinct/viper-square.svg"><img src="exclusives/instinct/viper-square.svg" alt="Viper" width="88"></a>
-<a href="exclusives/instinct/moth-square.svg"><img src="exclusives/instinct/moth-square.svg" alt="Moth" width="88"></a>
-<a href="exclusives/instinct/cuttlefish-square.svg"><img src="exclusives/instinct/cuttlefish-square.svg" alt="Cuttlefish" width="88"></a>
-<a href="exclusives/instinct/jumping-spider-square.svg"><img src="exclusives/instinct/jumping-spider-square.svg" alt="Jumping Spider" width="88"></a>
+<a href="exclusives/instinct/barn-owl-transparent.svg"><img src="exclusives/instinct/barn-owl-transparent.svg" alt="Barn Owl" width="88"></a>
+<a href="exclusives/instinct/viper-transparent.svg"><img src="exclusives/instinct/viper-transparent.svg" alt="Viper" width="88"></a>
+<a href="exclusives/instinct/moth-transparent.svg"><img src="exclusives/instinct/moth-transparent.svg" alt="Moth" width="88"></a>
+<a href="exclusives/instinct/cuttlefish-transparent.svg"><img src="exclusives/instinct/cuttlefish-transparent.svg" alt="Cuttlefish" width="88"></a>
+<a href="exclusives/instinct/jumping-spider-transparent.svg"><img src="exclusives/instinct/jumping-spider-transparent.svg" alt="Jumping Spider" width="88"></a>
 
 ### Optics
 
-<a href="exclusives/optics/prism-square.svg"><img src="exclusives/optics/prism-square.svg" alt="Prism" width="88"></a>
-<a href="exclusives/optics/fisheye-square.svg"><img src="exclusives/optics/fisheye-square.svg" alt="Fisheye" width="88"></a>
-<a href="exclusives/optics/anaglyph-square.svg"><img src="exclusives/optics/anaglyph-square.svg" alt="Anaglyph" width="88"></a>
-<a href="exclusives/optics/mirror-fold-square.svg"><img src="exclusives/optics/mirror-fold-square.svg" alt="Mirror Fold" width="88"></a>
-<a href="exclusives/optics/fresnel-square.svg"><img src="exclusives/optics/fresnel-square.svg" alt="Fresnel" width="88"></a>
+<a href="exclusives/optics/prism-transparent.svg"><img src="exclusives/optics/prism-transparent.svg" alt="Prism" width="88"></a>
+<a href="exclusives/optics/fisheye-transparent.svg"><img src="exclusives/optics/fisheye-transparent.svg" alt="Fisheye" width="88"></a>
+<a href="exclusives/optics/anaglyph-transparent.svg"><img src="exclusives/optics/anaglyph-transparent.svg" alt="Anaglyph" width="88"></a>
+<a href="exclusives/optics/mirror-fold-transparent.svg"><img src="exclusives/optics/mirror-fold-transparent.svg" alt="Mirror Fold" width="88"></a>
+<a href="exclusives/optics/fresnel-transparent.svg"><img src="exclusives/optics/fresnel-transparent.svg" alt="Fresnel" width="88"></a>
 
 ### Amber Cut
 
-<a href="exclusives/random/amber-cut-square.svg"><img src="exclusives/random/amber-cut-square.svg" alt="Amber Cut" width="88"></a>
+<a href="exclusives/random/amber-cut-transparent.svg"><img src="exclusives/random/amber-cut-transparent.svg" alt="Amber Cut" width="88"></a>
 
 ## Downloads
 
@@ -133,9 +133,9 @@ python build.py --dry-run
 python build.py --zip
 ```
 
-The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v2.4.0.zip` with those masks under `mask/` and both square and circle SVGs for all 65 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
+The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v2.5.0.zip` with those masks under `mask/` and both square and circle SVGs for all 65 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
 
-Filter the build by face color, background, shape, format, or raster size. For example, this command builds a transparent Amber avatar in PNG and WebP at 1024 × 1024 pixels.
+Filter the build by face color, background, shape, format, or raster size. Filtered exports use a transparent background by default. For example, this command builds a transparent Amber avatar in PNG and WebP at 1024 × 1024 pixels.
 
 ```sh
 python build.py --face A --background 0 --shape circle --size 1024 --format png --format webp
@@ -151,7 +151,7 @@ Run `python build.py --list-exclusives` to see the available IDs. Pass a full ID
 python build.py --exclusive arcade/8-bit --size 256 --format webp --shape circle --background 0
 ```
 
-This writes `dist/exclusives/arcade/webp/8-bit-transparent-circle-256x256.webp`. The default export is the square SVG with its original background and dimensions. Choose `--background 0` for transparency, `1` for Obsidian, `2` for Midnight, `original` for the avatar's default background, or a HEX color such as `'#17253A'`. Octo Cut's default circle keeps the area outside its silhouette transparent. Exclusive exports accept any positive pixel size. PNG and WebP use the configured raster sizes when `--size` is omitted. Repeat `--size`, `--format`, `--shape`, or `--background` for multiple outputs. Add `--dry-run` to list the planned files without writing them.
+This writes `dist/exclusives/arcade/webp/8-bit-transparent-circle-256x256.webp`. The default export is the transparent square SVG at its source dimensions, for example `8-bit-transparent.svg`. Choose `--background 0` for transparency, `1` for Obsidian, `2` for Midnight, `original` for the avatar's former background, or a HEX color such as `'#17253A'`. Octo Cut stays transparent outside its silhouette when exported with `--shape circle --background original`. Exclusive exports accept any positive pixel size. PNG and WebP use the configured raster sizes when `--size` is omitted. Repeat `--size`, `--format`, `--shape`, or `--background` for multiple outputs. Add `--dry-run` to list the planned files without writing them.
 
 ### Frames and custom colors
 

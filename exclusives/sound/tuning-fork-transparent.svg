@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="tuning-fork-title" data-original-background="#14212F">
+  <title id="tuning-fork-title">Neikiri Tuning Fork</title>
+  <desc>A brass tuning fork curves around a grinning face while blue resonance marks frame its prongs.</desc>
+  <defs>
+    <linearGradient id="tuning-fork-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop stop-color="#FFF1BF"/>
+      <stop offset="0.5" stop-color="#E9B16B"/>
+      <stop offset="1" stop-color="#AA6652"/>
+    </linearGradient>
+  </defs>
+  <path fill="#884F4A" d="M 454 696 H 546 V 832 Q 546 864 514 864 H 486 Q 454 864 454 832 Z"/>
+  <path fill="url(#tuning-fork-metal)" d="M 469 699 H 531 V 835 Q 531 849 517 849 H 483 Q 469 849 469 835 Z"/>
+  <path fill="#744A4A" d="M 250 263 H 326 V 491 C 326 615 395 680 500 680 C 605 680 674 615 674 491 V 263 H 750 V 491
+    C 750 660 648 763 500 763 C 352 763 250 660 250 491 Z"/>
+  <path fill="url(#tuning-fork-metal)" d="M 237 241 Q 237 220 258 220 H 295 Q 316 220 316 241 V 486
+    C 316 609 389 679 500 679 C 611 679 684 609 684 486 V 241 Q 684 220 705 220 H 742 Q 763 220 763 241 V 486
+    C 763 653 651 745 500 745 C 349 745 237 653 237 486 Z"/>
+  <path fill="none" stroke="#FFF0C3" stroke-width="13" stroke-linecap="round" d="M 262 267 V 482 Q 264 600 355 668 M 738 267 V 482 Q 736 555 709 604"/>
+  <path fill="#9FE2DB" d="M 337 388 Q 418 387 474 472 L 462 511 Q 359 513 337 388 Z
+    M 663 388 Q 582 387 526 472 L 538 511 Q 641 513 663 388 Z"/>
+  <path fill="none" stroke="#55A3BB" stroke-width="19" stroke-linecap="round" d="M 356 341 Q 410 336 451 379 M 644 341 Q 590 336 549 379
+    M 191 295 Q 163 350 185 404 M 809 295 Q 837 350 815 404"/>
+  <path fill="none" stroke="#9FE2DB" stroke-width="15" stroke-linecap="round" d="M 149 318 Q 138 352 143 376 M 851 318 Q 862 352 857 376"/>
+  <path fill="#A9ECE0" d="M 396 542 Q 500 599 604 542 Q 621 533 614 552 Q 574 618 500 630 Q 426 618 386 552 Q 379 533 396 542 Z"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="insert-coin-title" data-original-background="#0B0D12">
+  <title id="insert-coin-title">Neikiri Insert Coin</title>
+  <path fill="none" stroke="#FFB800" stroke-width="31" stroke-linecap="round"
+    d="M 169 264 H 304 L 361 296 M 639 296 L 696 264 H 831"/>
+  <g transform="rotate(-10 289 473)">
+    <rect x="160" y="328" width="258" height="295" rx="48" fill="#C17813"/>
+    <rect x="160" y="328" width="258" height="269" rx="48" fill="#FFB800"/>
+    <rect x="251" y="365" width="76" height="196" rx="30" fill="#774606"/>
+    <rect x="271" y="377" width="36" height="172" rx="18" fill="#151016"/>
+    <path fill="#FFF0A3" d="M 186 387 Q 186 352 217 352 H 237 V 373 H 213 Q 207 373 207 387 V 425 H 186 Z"/>
+  </g>
+  <circle cx="712" cy="479" r="140" fill="#762342"/>
+  <circle cx="712" cy="466" r="121" fill="#FF3B45"/>
+  <circle cx="712" cy="456" r="91" fill="#FF6C72"/>
+  <path fill="none" stroke="#FFD0C7" stroke-width="18" stroke-linecap="round" d="M 651 442 A 64 64 0 0 1 693 397"/>
+  <path fill="#FFB800" d="M 359 733 C 402 771 450 788 500 788 C 550 788 598 771 641 733
+    L 687 778 L 650 829 L 582 862 H 418 L 350 829 L 313 778 Z"/>
+  <path fill="#FFF0A3" d="M 448 812 H 480 V 835 H 448 Z M 520 812 H 552 V 835 H 520 Z"/>
+</svg>

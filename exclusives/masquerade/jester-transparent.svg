@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="jester-title" data-original-background="#1A1429">
+  <title id="jester-title">Neikiri Jester</title>
+  <desc>A grinning jester in a violet-and-jade cap with two curling tips and gold bells.</desc>
+  <path fill="#B56BF6" d="M 500 362 C 448 241 386 171 295 178 C 206 185 157 265 164 368
+    C 204 312 250 312 283 357 C 311 396 314 443 305 477 L 500 421 Z"/>
+  <path fill="#42D5AD" d="M 500 362 C 552 241 614 171 705 178 C 794 185 843 265 836 368
+    C 796 312 750 312 717 357 C 689 396 686 443 695 477 L 500 421 Z"/>
+  <path fill="#7A3FBA" d="M 500 362 C 448 241 386 171 295 178 C 376 203 403 331 395 434 L 500 421 Z"/>
+  <path fill="#228C86" d="M 500 362 C 552 241 614 171 705 178 C 624 203 597 331 605 434 L 500 421 Z"/>
+  <circle cx="165" cy="374" r="36" fill="#FFCB6D"/>
+  <circle cx="835" cy="374" r="36" fill="#FFCB6D"/>
+  <path fill="#C48049" d="M 143 396 Q 165 377 187 396 Q 165 416 143 396 Z M 813 396 Q 835 377 857 396 Q 835 416 813 396 Z"/>
+  <path fill="#FFDD97" d="M 243 498 Q 311 391 500 409 Q 689 391 757 498 L 712 639 Q 659 747 500 807 Q 341 747 288 639 Z"/>
+  <path fill="#EAAE69" d="M 243 498 Q 357 655 500 671 Q 643 655 757 498 L 712 639 Q 659 747 500 807 Q 341 747 288 639 Z"/>
+  <path fill="none" stroke="#FFF1BD" stroke-width="19" stroke-linecap="round" d="M 283 483 Q 366 417 454 445 M 717 483 Q 634 417 546 445"/>
+  <path fill="#322347" d="M 291 505 Q 388 499 463 585 L 448 616 Q 329 624 291 505 Z
+    M 709 505 Q 612 499 537 585 L 552 616 Q 671 624 709 505 Z"/>
+  <path fill="#322347" d="M 375 642 Q 500 708 625 642 Q 645 631 636 654 Q 588 733 500 747 Q 412 733 364 654 Q 355 631 375 642 Z"/>
+  <path fill="#FFF1BD" d="M 462 414 L 500 378 L 538 414 L 500 459 Z"/>
+</svg>

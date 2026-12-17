@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="harlequin-title" data-original-background="#1C1424">
+  <title id="harlequin-title">Neikiri Harlequin</title>
+  <desc>An angular half vermilion, half ivory stage mask with inset harlequin diamonds.</desc>
+  <defs>
+    <clipPath id="harlequin-shell-clip">
+      <path d="M 177 326 L 346 206 L 500 266 L 654 206 L 823 326 L 757 559 L 669 713 L 500 816 L 331 713 L 243 559 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#harlequin-shell-clip)">
+    <path fill="#E95B58" d="M 163 185 H 500 V 830 H 163 Z"/>
+    <path fill="#FFE1A8" d="M 500 185 H 838 V 830 H 500 Z"/>
+    <path fill="#FF9D73" d="M 290 318 L 351 213 L 417 329 L 353 430 Z M 199 471 L 265 361 L 331 479 L 265 583 Z M 357 532 L 421 420 L 489 535 L 422 647 Z"/>
+    <path fill="#28736B" d="M 549 336 L 621 221 L 697 336 L 621 450 Z M 665 511 L 742 393 L 814 511 L 742 621 Z M 514 568 L 588 451 L 660 568 L 588 682 Z"/>
+    <path fill="#AE3B54" d="M 229 525 L 500 816 L 331 713 Z"/>
+    <path fill="#DAA76E" d="M 771 525 L 500 816 L 669 713 Z"/>
+  </g>
+  <path fill="none" stroke="#FFD395" stroke-linejoin="round" stroke-width="12" d="M 177 326 L 346 206 L 500 266 L 654 206 L 823 326 L 757 559 L 669 713 L 500 816 L 331 713 L 243 559 Z"/>
+  <path fill="#291829" stroke="#FFE5B6" stroke-linejoin="round" stroke-width="12" d="M 245 375 Q 360 366 456 474 L 432 506 Q 301 530 245 375 Z
+    M 755 375 Q 640 366 544 474 L 568 506 Q 699 530 755 375 Z"/>
+  <path fill="#391D32" d="M 353 618 Q 503 688 647 618 Q 675 607 661 636 Q 604 729 500 747 Q 396 729 339 636 Q 325 607 353 618 Z"/>
+  <path fill="#FFD29A" d="M 429 318 L 500 291 L 571 318 L 500 363 Z"/>
+</svg>

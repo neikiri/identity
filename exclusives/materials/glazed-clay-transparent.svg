@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="glazed-clay-title" data-original-background="#142526">
+  <title id="glazed-clay-title">Neikiri Glazed Clay</title>
+  <desc>A rounded terracotta mask with glossy sea-green glaze dripping down over its unglazed chin.</desc>
+  <defs>
+    <linearGradient id="glazed-clay-terracotta" x1="20%" y1="5%" x2="95%" y2="100%">
+      <stop stop-color="#F1AC80"/>
+      <stop offset="1" stop-color="#B8694E"/>
+    </linearGradient>
+    <linearGradient id="glazed-clay-glaze" x1="12%" y1="0%" x2="82%" y2="100%">
+      <stop stop-color="#C1F3C5"/>
+      <stop offset="0.43" stop-color="#63D7B5"/>
+      <stop offset="1" stop-color="#1C7781"/>
+    </linearGradient>
+  </defs>
+  <path fill="#92513F" d="M 184 417 C 176 266 308 187 497 191 C 686 185 817 268 820 417 C 828 581 728 711 624 781
+    Q 500 861 376 781 C 272 711 172 581 184 417 Z"/>
+  <path fill="url(#glazed-clay-terracotta)" d="M 184 401 C 176 250 308 171 497 175 C 686 169 817 252 820 401
+    C 828 565 728 695 624 765 Q 500 845 376 765 C 272 695 172 565 184 401 Z"/>
+  <path fill="#4A8F80" d="M 184 401 C 176 250 308 171 497 175 C 686 169 817 252 820 401
+    C 823 485 799 544 763 601 Q 747 627 728 613 C 711 599 712 625 704 652
+    C 693 696 647 702 636 654 Q 626 613 597 596 Q 566 568 530 588
+    C 510 602 516 634 507 651 C 494 676 467 671 460 643 C 454 616 470 592 447 582
+    C 426 573 410 592 398 610 Q 382 634 380 674 C 377 719 334 730 317 699 C 304 675 316 640 306 620
+    Q 294 597 263 604 C 213 550 181 476 184 401 Z"/>
+  <path fill="url(#glazed-clay-glaze)" d="M 184 401 C 176 250 308 171 497 175 C 686 169 817 252 820 401
+    C 823 477 799 540 760 590 Q 745 610 729 598 C 709 585 699 612 692 645
+    C 686 673 657 682 649 649 Q 635 594 605 580 Q 564 553 522 574 C 496 588 510 623 496 643
+    C 485 657 471 649 469 633 C 467 611 480 583 452 567 C 424 555 402 576 386 603 Q 369 628 368 671
+    C 365 703 339 710 327 692 C 315 673 329 636 316 609 Q 302 585 268 593 C 215 541 181 473 184 401 Z"/>
+  <path fill="none" stroke="#E3FFD9" stroke-width="17" stroke-linecap="round" d="M 240 325 Q 286 248 395 228
+    M 430 223 L 451 220 M 686 267 Q 724 285 744 315"/>
+  <path fill="#287480" d="M 236 373 C 340 353 416 405 463 503 L 448 543 C 347 566 267 498 236 373 Z
+    M 764 373 C 660 353 584 405 537 503 L 552 543 C 653 566 733 498 764 373 Z"/>
+  <path fill="#132E36" d="M 247 384 C 341 373 410 422 450 506 L 436 528 C 347 541 277 489 247 384 Z
+    M 753 384 C 659 373 590 422 550 506 L 564 528 C 653 541 723 489 753 384 Z"/>
+  <path fill="none" stroke="#AEF2CB" stroke-width="13" stroke-linecap="round" d="M 273 475 Q 326 534 398 537
+    M 727 475 Q 674 534 602 537 M 346 634 Q 339 653 341 670 M 673 619 L 678 638"/>
+  <path fill="#F6B58B" d="M 386 684 Q 500 728 614 684 Q 633 677 625 698 Q 579 766 500 776 Q 421 766 375 698 Q 367 677 386 684 Z"/>
+  <path fill="#613B37" d="M 390 692 Q 500 734 610 692 Q 626 686 617 701 Q 570 753 500 762 Q 430 753 383 701 Q 374 686 390 692 Z"/>
+  <circle cx="441" cy="784" r="7" fill="#A95E49"/>
+  <circle cx="554" cy="788" r="9" fill="#AB624B"/>
+</svg>

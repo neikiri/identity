@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="eclipse-title" data-original-background="#0B0D12">
+  <title id="eclipse-title">Neikiri Eclipse</title>
+  <defs>
+    <linearGradient id="eclipse-light" x1="0%" y1="10%" x2="85%" y2="100%">
+      <stop stop-color="#E6EAFF"/>
+      <stop offset="48%" stop-color="#9FADFF"/>
+      <stop offset="100%" stop-color="#6961FF"/>
+    </linearGradient>
+    <g id="eclipse-eye">
+      <circle cx="278" cy="454" r="145" fill="#15182C" stroke="#646EA3" stroke-width="14"/>
+      <path d="M 365 338 A 145 145 0 1 0 365 570 C 257 586 168 529 168 454 C 168 379 257 322 365 338 Z"
+        fill="url(#eclipse-light)"/>
+    </g>
+    <path id="eclipse-brow" d="M 151 254 C 221 208 321 222 388 273"/>
+  </defs>
+  <g fill="none" stroke="#8C93F1" stroke-width="31" stroke-linecap="round">
+    <use xlink:href="#eclipse-brow"/>
+    <use xlink:href="#eclipse-brow" transform="translate(1000 0) scale(-1 1)"/>
+  </g>
+  <use xlink:href="#eclipse-eye" transform="rotate(-20 278 454)"/>
+  <use xlink:href="#eclipse-eye" transform="translate(1000 0) scale(-1 1) rotate(-20 278 454)"/>
+  <path fill="url(#eclipse-light)" transform="translate(60 50) scale(0.88)" d="M 360 787
+    C 398 818 449 834 500 834 C 551 834 602 818 640 787
+    C 658 772 682 793 669 814 C 625 882 566 920 500 920
+    C 434 920 375 882 331 814 C 318 793 342 772 360 787 Z"/>
+</svg>

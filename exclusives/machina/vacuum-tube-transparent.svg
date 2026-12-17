@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="vacuum-tube-title" data-original-background="#20192D">
+  <title id="vacuum-tube-title">Neikiri Vacuum Tube</title>
+  <desc>Two glass vacuum tubes form warm filament eyes above a curved Bakelite base.</desc>
+  <defs>
+    <linearGradient id="vacuum-tube-glass" x1="3%" y1="24%" x2="96%" y2="77%">
+      <stop stop-color="#777795"/>
+      <stop offset="0.26" stop-color="#474466"/>
+      <stop offset="0.7" stop-color="#282640"/>
+      <stop offset="1" stop-color="#514867"/>
+    </linearGradient>
+    <linearGradient id="vacuum-tube-filament" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop stop-color="#FFF7C6"/>
+      <stop offset="1" stop-color="#FFB063"/>
+    </linearGradient>
+    <g id="vacuum-tube-valve">
+      <path fill="url(#vacuum-tube-glass)" stroke="#9D91AF" stroke-width="11" d="M -108 283 V 101 C -108 36 -66 0 0 0
+        C 66 0 108 36 108 101 V 283 Z"/>
+      <path fill="none" stroke="#D9C6DE" stroke-width="12" stroke-linecap="round" d="M -83 108 Q -81 46 -31 31 M 84 70 L 87 169"/>
+      <path fill="#241F36" stroke="#70516A" stroke-width="9" d="M -74 233 V 119 Q -74 95 -50 95 H 50 Q 74 95 74 119 V 233 Z"/>
+      <path fill="none" stroke="#8E533F" stroke-width="16" stroke-linecap="round" d="M -38 261 V 186 M 38 261 V 186 M 0 261 V 215"/>
+      <path fill="none" stroke="#F2854C" stroke-opacity="0.36" stroke-width="55" stroke-linecap="round" stroke-linejoin="round" d="M -62 137 L -35 173 L -16 142 L 4 189 L 23 162 L 57 209"/>
+      <path fill="none" stroke="url(#vacuum-tube-filament)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" d="M -62 137 L -35 173 L -16 142 L 4 189 L 23 162 L 57 209"/>
+      <path fill="#7B5D58" d="M -120 264 H 120 V 285 L 106 307 H -106 L -120 285 Z"/>
+      <path fill="#AD8A73" d="M -111 260 H 111 V 278 H -111 Z"/>
+      <path fill="#B99575" d="M -65 303 H -41 V 340 H -65 Z M -12 303 H 12 V 348 H -12 Z M 41 303 H 65 V 340 H 41 Z"/>
+    </g>
+  </defs>
+  <path fill="#332A42" stroke="#51445C" stroke-width="12" d="M 200 539 L 271 487 L 387 510 L 500 555 L 613 510 L 729 487 L 800 539
+    L 772 653 L 676 747 L 500 816 L 324 747 L 228 653 Z"/>
+  <path fill="#5D4754" d="M 200 539 L 271 487 L 387 510 L 500 555 L 613 510 L 729 487 L 800 539
+    L 751 597 L 620 619 L 500 634 L 380 619 L 249 597 Z"/>
+  <use xlink:href="#vacuum-tube-valve" transform="translate(287 231) rotate(-15)"/>
+  <use xlink:href="#vacuum-tube-valve" transform="translate(1000 0) scale(-1 1) translate(287 231) rotate(-15)"/>
+  <path fill="#261D32" stroke="#98715E" stroke-width="15" d="M 340 627 Q 500 723 660 627 Q 687 611 676 640
+    Q 620 754 500 770 Q 380 754 324 640 Q 313 611 340 627 Z"/>
+  <path fill="none" stroke="#EE9B61" stroke-width="19" stroke-linecap="round" d="M 361 653 Q 500 760 639 653"/>
+  <path fill="none" stroke="#FFDF9C" stroke-width="8" stroke-linecap="round" d="M 410 687 Q 500 730 590 687"/>
+</svg>

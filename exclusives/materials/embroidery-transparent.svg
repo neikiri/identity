@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="embroidery-title" data-original-background="#211626">
+  <title id="embroidery-title">Neikiri Embroidery</title>
+  <desc>A plum fabric patch with thick cream stitches around the eyes and coral thread across the smile.</desc>
+  <defs>
+    <linearGradient id="embroidery-fabric" x1="13%" y1="8%" x2="95%" y2="100%">
+      <stop stop-color="#6A3859"/>
+      <stop offset="1" stop-color="#3D2543"/>
+    </linearGradient>
+    <path id="embroidery-eyes" d="M 257 386 C 352 373 412 417 456 503 L 440 540 C 346 544 284 490 257 386 Z
+      M 743 386 C 648 373 588 417 544 503 L 560 540 C 654 544 716 490 743 386 Z"/>
+  </defs>
+  <path fill="#35213A" stroke="#291B30" stroke-width="16" d="M 175 398 C 194 258 323 205 500 218
+    C 677 205 806 258 825 398 C 847 572 704 771 500 840 C 296 771 153 572 175 398 Z"/>
+  <path fill="url(#embroidery-fabric)" stroke="#AA5978" stroke-width="12" d="M 176 375 C 199 250 326 196 500 207
+    C 674 196 801 250 824 375 C 850 533 710 747 500 818 C 290 747 150 533 176 375 Z"/>
+  <path fill="none" stroke="#F99191" stroke-width="16" stroke-linecap="round" stroke-dasharray="20 18" d="M 208 389
+    C 230 280 339 227 500 240 C 661 227 770 280 792 389 C 817 527 687 716 500 785 C 313 716 183 527 208 389 Z"/>
+  <path fill="none" stroke="#88516C" stroke-width="8" stroke-linecap="round" d="M 458 296 L 480 316 M 480 296 L 458 316
+    M 520 296 L 542 316 M 542 296 L 520 316 M 304 568 L 326 588 M 326 568 L 304 588 M 674 568 L 696 588 M 696 568 L 674 588"/>
+  <use xlink:href="#embroidery-eyes" fill="#301F35" stroke="#C16D81" stroke-width="29" stroke-linejoin="round"/>
+  <use xlink:href="#embroidery-eyes" fill="none" stroke="#FFE4B6" stroke-width="20"
+    stroke-linejoin="round" stroke-dasharray="13 8"/>
+  <path fill="none" stroke="#F4B494" stroke-width="22" stroke-linecap="round" stroke-dasharray="14 12" d="M 271 341 Q 356 313 415 366 M 729 341 Q 644 313 585 366"/>
+  <path fill="none" stroke="#9D4E6F" stroke-width="61" stroke-linecap="round" d="M 366 633 C 440 734 560 734 634 633"/>
+  <path fill="none" stroke="#FFAD9F" stroke-width="43" stroke-dasharray="11 8" d="M 366 633 C 440 734 560 734 634 633"/>
+  <path fill="none" stroke="#FFE4B6" stroke-width="12" stroke-linecap="round" d="M 350 636 L 377 615 M 650 636 L 623 615"/>
+</svg>

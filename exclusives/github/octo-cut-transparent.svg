@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="octo-title" data-original-background="#0B0D12" data-circle-background="transparent">
+  <title id="octo-title">Neikiri Octo Cut</title>
+  <defs>
+    <path id="octo-eye" d="M 53 284
+      C 151 280 224 301 292 345
+      C 359 389 405 451 427 518
+      C 440 556 444 598 440 631
+      L 410 668
+      C 308 680 216 652 141 582
+      C 69 515 32 435 32 344
+      C 32 327 33 313 36 301 Z"/>
+    <path id="octo-brow" d="M 162 106
+      C 271 106 371 161 425 247
+      L 438 269
+      C 445 281 438 291 427 287
+      L 407 275
+      C 329 212 251 177 155 141
+      C 135 133 141 106 162 106 Z"/>
+  </defs>
+  <path fill="#0B0D12" stroke="#00D66B" stroke-width="18" stroke-linejoin="round" d="M 176 289
+    L 161 123 Q 159 106 175 113 L 342 185
+    C 434 150 533 150 620 185
+    L 788 112 Q 804 105 802 123 L 787 286
+    C 846 342 883 430 885 529
+    C 887 608 862 682 819 742
+    C 862 735 891 709 911 670
+    C 923 646 928 628 946 625
+    C 963 623 974 638 968 658
+    C 947 735 889 785 798 790
+    C 718 871 609 912 483 912
+    C 265 912 85 747 85 535
+    C 85 437 118 352 176 289 Z"/>
+  <g fill="#FFB800" transform="translate(126 158) scale(0.714)">
+    <use xlink:href="#octo-eye"/>
+    <use xlink:href="#octo-eye" transform="matrix(-1 0 0 1 1000 0)"/>
+    <use xlink:href="#octo-brow"/>
+    <use xlink:href="#octo-brow" transform="matrix(-1 0 0 1 1000 0)"/>
+    <path d="M 360 787
+      C 398 818 449 834 500 834
+      C 551 834 602 818 640 787
+      C 658 772 682 793 669 814
+      C 625 882 566 920 500 920
+      C 434 920 375 882 331 814
+      C 318 793 342 772 360 787 Z"/>
+  </g>
+</svg>

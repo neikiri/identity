@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="piston-title" data-original-background="#1A242B">
+  <title id="piston-title">Neikiri Piston</title>
+  <desc>A yellow industrial mask with two angled hydraulic cylinders moving a suspended steel jaw.</desc>
+  <defs>
+    <linearGradient id="piston-steel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop stop-color="#667785"/>
+      <stop offset="0.42" stop-color="#EEF1E8"/>
+      <stop offset="0.69" stop-color="#B0BBBA"/>
+      <stop offset="1" stop-color="#627785"/>
+    </linearGradient>
+    <g id="piston-actuator">
+      <path fill="#151F29" stroke="#5B6972" stroke-width="10" d="M -33 32 H 33 V 232 H -33 Z"/>
+      <path fill="url(#piston-steel)" d="M -22 102 H 22 V 238 H -22 Z"/>
+      <path fill="#576773" d="M -45 15 L -28 -7 H 28 L 45 15 V 133 L 32 148 H -32 L -45 133 Z"/>
+      <path fill="#8C9C9F" d="M -34 22 H -13 V 103 H -34 Z"/>
+      <path fill="#E2AD49" d="M -49 102 H 49 V 136 L 34 150 H -34 L -49 136 Z"/>
+      <circle cy="41" r="21" fill="#263544" stroke="#C7D0C5" stroke-width="8"/>
+      <circle cy="238" r="33" fill="#819398" stroke="#25343E" stroke-width="10"/>
+      <circle cy="238" r="14" fill="#283742"/>
+    </g>
+  </defs>
+  <path fill="#3C4B50" stroke="#6D7C77" stroke-width="12" stroke-linejoin="round" d="M 182 382 L 249 277 L 362 225 L 638 225
+    L 751 277 L 818 382 L 776 568 L 664 679 H 336 L 224 568 Z"/>
+  <path fill="#FCC857" d="M 203 374 L 266 285 L 370 240 H 630 L 734 285 L 797 374 L 728 493 L 615 535 H 385 L 272 493 Z"/>
+  <path fill="#DF9436" d="M 203 374 L 298 428 L 407 480 H 593 L 702 428 L 797 374 L 728 493 L 615 535 H 385 L 272 493 Z"/>
+  <path fill="#3F4A4E" d="M 418 240 H 582 L 602 322 L 500 369 L 398 322 Z"/>
+  <path fill="#716447" d="M 452 240 H 478 L 497 267 H 470 Z M 503 240 H 529 L 548 267 H 521 Z M 553 240 H 579 L 586 267 H 571 Z"/>
+  <path fill="#24323A" d="M 265 354 L 358 350 L 464 431 L 445 470 L 338 455 L 286 414 Z
+    M 735 354 L 642 350 L 536 431 L 555 470 L 662 455 L 714 414 Z"/>
+  <path fill="#FFF2AE" d="M 288 368 L 354 365 L 439 432 L 354 403 Z M 712 368 L 646 365 L 561 432 L 646 403 Z"/>
+  <path fill="#D59B48" d="M 468 474 L 500 430 L 532 474 L 520 509 H 480 Z"/>
+  <path fill="#202C34" d="M 323 584 H 677 L 649 690 L 500 754 L 351 690 Z"/>
+  <path fill="#637578" stroke="#33444B" stroke-width="13" d="M 295 654 L 374 613 L 438 659 H 562 L 626 613 L 705 654
+    L 678 743 L 589 792 L 500 818 L 411 792 L 322 743 Z"/>
+  <path fill="#AEBDB4" d="M 339 668 L 377 647 L 435 682 H 565 L 623 647 L 661 668 L 643 715 L 570 759 L 500 779 L 430 759 L 357 715 Z"/>
+  <path fill="#303F44" d="M 373 683 Q 500 748 627 683 L 610 717 L 569 746 L 500 766 L 431 746 L 390 717 Z"/>
+  <path fill="#F2B84A" d="M 435 777 L 500 794 L 565 777 L 550 796 L 500 811 L 450 796 Z"/>
+  <use xlink:href="#piston-actuator" transform="translate(224 481) rotate(-24)"/>
+  <use xlink:href="#piston-actuator" transform="translate(1000 0) scale(-1 1) translate(224 481) rotate(-24)"/>
+</svg>

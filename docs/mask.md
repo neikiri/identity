@@ -65,5 +65,5 @@ WebP exports use lossless encoding.
 as a percentage of the image width. The default is `2`. Use `0` to reach the crop edge.
 An inset other than `2` adds a suffix such as `-inset-0.5pct` to the filename.
 
-The [color gallery](../mask/colors/) has a square SVG on Obsidian for each palette color.
+The [color gallery](../mask/colors/) has a transparent square SVG for each palette color.
 See the [frame gallery](../frames/) for examples and build commands.
