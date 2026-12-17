@@ -1,6 +1,6 @@
 # Neikiri Identity
 
-Logos and profile images for Neikiri. Current version **v2.2.0** adds the [Masquerade](#masquerade) and [Sound](#sound) collections.
+Logos and profile images for Neikiri. Current version **v2.3.0** adds the [Materials collection](#materials).
 
 <img src="sources/mask.svg" alt="White Neikiri mask on a black background" width="220">
 
@@ -14,6 +14,14 @@ Logos and profile images for Neikiri. Current version **v2.2.0** adds the [Masqu
 ## Exclusive avatars
 
 Choose a preview to open its square SVG. Circular SVGs are included in the release ZIP and can be generated with `--shape circle`.
+
+### Materials
+
+<a href="exclusives/materials/embroidery-square.svg"><img src="exclusives/materials/embroidery-square.svg" alt="Embroidery" width="88"></a>
+<a href="exclusives/materials/carved-wood-square.svg"><img src="exclusives/materials/carved-wood-square.svg" alt="Carved Wood" width="88"></a>
+<a href="exclusives/materials/folded-paper-square.svg"><img src="exclusives/materials/folded-paper-square.svg" alt="Folded Paper" width="88"></a>
+<a href="exclusives/materials/glazed-clay-square.svg"><img src="exclusives/materials/glazed-clay-square.svg" alt="Glazed Clay" width="88"></a>
+<a href="exclusives/materials/hammered-copper-square.svg"><img src="exclusives/materials/hammered-copper-square.svg" alt="Hammered Copper" width="88"></a>
 
 ### Masquerade
 
@@ -117,7 +125,7 @@ python build.py --dry-run
 python build.py --zip
 ```
 
-The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v2.2.0.zip` with those masks under `mask/` and both square and circle SVGs for all 55 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
+The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v2.3.0.zip` with those masks under `mask/` and both square and circle SVGs for all 60 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
 
 Filter the build by face color, background, shape, format, or raster size. For example, this command builds a transparent Amber avatar in PNG and WebP at 1024 × 1024 pixels.
 

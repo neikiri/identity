@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="hammered-copper-title">
+  <title id="hammered-copper-title">Neikiri Hammered Copper</title>
+  <desc>A burnished copper mask with broad hammer dimples and warm metal rims around its eyes and grin.</desc>
+  <defs>
+    <linearGradient id="hammered-copper-plate" x1="0%" y1="18%" x2="92%" y2="90%">
+      <stop stop-color="#985042"/>
+      <stop offset="0.29" stop-color="#EE9D78"/>
+      <stop offset="0.45" stop-color="#FFD2A7"/>
+      <stop offset="0.63" stop-color="#D47F61"/>
+      <stop offset="0.82" stop-color="#A64F42"/>
+      <stop offset="1" stop-color="#D38665"/>
+    </linearGradient>
+    <linearGradient id="hammered-copper-rim" x1="16%" y1="5%" x2="75%" y2="100%">
+      <stop stop-color="#763C39"/>
+      <stop offset="0.52" stop-color="#D08066"/>
+      <stop offset="1" stop-color="#FFD6AD"/>
+    </linearGradient>
+    <linearGradient id="hammered-copper-dent" x1="18%" y1="0%" x2="72%" y2="100%">
+      <stop stop-color="#864439"/>
+      <stop offset="0.53" stop-color="#C87556"/>
+      <stop offset="1" stop-color="#FFCC9D"/>
+    </linearGradient>
+    <g id="hammered-copper-strike">
+      <path fill="url(#hammered-copper-dent)" d="M -51 -7 Q -43 -32 -11 -34 Q 28 -38 48 -15 Q 64 6 36 27 Q 5 41 -28 27 Q -54 17 -51 -7 Z"/>
+      <path fill="none" stroke="#FFD7A9" stroke-width="7" stroke-linecap="round" d="M -29 18 Q -7 33 25 22"/>
+    </g>
+  </defs>
+  <rect id="background" width="1000" height="1000" fill="#261C28"/>
+  <path fill="#633637" d="M 172 395 Q 170 309 236 256 Q 337 188 475 186 Q 620 176 747 240 Q 828 279 827 383
+    Q 839 535 746 661 Q 664 766 523 821 Q 496 834 468 822 Q 322 779 229 661 Q 154 546 172 395 Z"/>
+  <path fill="url(#hammered-copper-plate)" stroke="#BA6959" stroke-width="10" d="M 177 381 Q 173 293 240 244
+    Q 340 177 474 174 Q 620 162 744 226 Q 820 262 820 370 Q 831 512 739 643
+    Q 654 750 521 805 Q 495 816 471 806 Q 329 760 237 644 Q 161 531 177 381 Z"/>
+  <path fill="none" stroke="#FFE0B6" stroke-opacity="0.76" stroke-width="11" stroke-linecap="round" d="M 197 362 Q 204 281 288 242 Q 372 203 477 195
+    M 537 195 Q 634 200 710 238 M 266 649 Q 342 744 470 788"/>
+  <g opacity="0.7">
+    <use xlink:href="#hammered-copper-strike" transform="translate(331 286) rotate(-23) scale(0.84)"/>
+    <use xlink:href="#hammered-copper-strike" transform="translate(459 254) rotate(-12) scale(0.95)"/>
+    <use xlink:href="#hammered-copper-strike" transform="translate(574 279) rotate(18) scale(1.08)"/>
+    <use xlink:href="#hammered-copper-strike" transform="translate(693 301) rotate(31) scale(0.76)"/>
+    <use xlink:href="#hammered-copper-strike" transform="translate(265 549) rotate(45) scale(0.73)"/>
+    <use xlink:href="#hammered-copper-strike" transform="translate(323 594) rotate(23) scale(0.80)"/>
+    <use xlink:href="#hammered-copper-strike" transform="translate(738 545) rotate(-42) scale(0.85)"/>
+    <use xlink:href="#hammered-copper-strike" transform="translate(676 595) rotate(-22) scale(0.73)"/>
+    <use xlink:href="#hammered-copper-strike" transform="translate(503 760) rotate(-6) scale(0.62)"/>
+  </g>
+  <path fill="url(#hammered-copper-rim)" d="M 225 369 C 303 337 399 387 468 493 Q 480 528 450 549 C 347 578 249 505 225 369 Z
+    M 775 369 C 697 337 601 387 532 493 Q 520 528 550 549 C 653 578 751 505 775 369 Z"/>
+  <path fill="#4A2A2D" d="M 245 381 C 319 364 396 405 450 499 Q 456 522 436 533 C 351 550 274 489 245 381 Z
+    M 755 381 C 681 364 604 405 550 499 Q 544 522 564 533 C 649 550 726 489 755 381 Z"/>
+  <path fill="#793D39" d="M 245 381 C 319 364 396 405 450 499 Q 364 422 245 381 Z
+    M 755 381 C 681 364 604 405 550 499 Q 636 422 755 381 Z"/>
+  <path fill="url(#hammered-copper-rim)" d="M 350 623 C 436 671 564 671 650 623 Q 679 609 675 641 C 649 714 574 748 500 752
+    C 426 748 351 714 325 641 Q 321 609 350 623 Z"/>
+  <path fill="#552F30" d="M 352 641 C 438 682 562 682 648 641 Q 661 634 657 646 C 624 702 565 730 500 733
+    C 435 730 376 702 343 646 Q 339 634 352 641 Z"/>
+</svg>

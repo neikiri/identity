@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="carved-wood-title">
+  <title id="carved-wood-title">Neikiri Carved Wood</title>
+  <desc>A single piece of amber wood with dark chiseled eyes, sweeping grain and a gouged smile.</desc>
+  <defs>
+    <linearGradient id="carved-wood-face" x1="6%" y1="14%" x2="100%" y2="91%">
+      <stop stop-color="#F3C887"/>
+      <stop offset="0.5" stop-color="#B87546"/>
+      <stop offset="1" stop-color="#E9A968"/>
+    </linearGradient>
+  </defs>
+  <rect id="background" width="1000" height="1000" fill="#242019"/>
+  <path fill="#633D2D" d="M 203 308 L 295 220 L 475 175 L 675 205 L 783 286 L 818 407 L 785 550
+    L 712 688 L 595 784 L 498 833 L 359 775 L 258 687 L 197 572 L 173 410 Z"/>
+  <path fill="url(#carved-wood-face)" d="M 215 315 L 308 235 L 476 192 L 661 219 L 767 296 L 797 410 L 765 540
+    L 694 674 L 581 766 L 497 807 L 373 753 L 274 670 L 215 558 L 191 410 Z"/>
+  <path fill="#A5653B" d="M 191 410 L 238 444 L 261 554 L 337 679 L 373 753 L 274 670 L 215 558 Z
+    M 797 410 L 765 540 L 694 674 L 581 766 L 497 807 L 566 734 L 662 655 L 741 520 Z"/>
+  <path fill="none" stroke="#995833" stroke-linecap="round" stroke-width="13" d="M 246 326 C 345 289 421 264 525 273 Q 630 280 717 332
+    M 332 261 Q 508 208 642 256 M 246 554 Q 326 587 390 563 Q 500 523 602 568 Q 682 595 733 575
+    M 311 629 Q 378 652 431 621 Q 500 581 585 620 Q 634 639 684 616
+    M 388 726 Q 437 748 493 744 Q 543 740 586 718"/>
+  <path fill="none" stroke="#F3CA8E" stroke-linecap="round" stroke-width="13" d="M 281 335 Q 375 305 421 314
+    M 573 299 Q 632 304 690 336 M 268 579 Q 325 606 378 590 M 612 587 Q 650 604 701 597"/>
+  <path fill="#F6CF91" d="M 246 382 L 327 367 Q 403 388 472 493 L 449 545 Q 301 553 246 382 Z
+    M 754 382 L 673 367 Q 597 388 528 493 L 551 545 Q 699 553 754 382 Z"/>
+  <path fill="#42291F" d="M 259 388 L 326 380 Q 404 403 459 498 L 439 527 Q 314 532 259 388 Z
+    M 741 388 L 674 380 Q 596 403 541 498 L 561 527 Q 686 532 741 388 Z"/>
+  <path fill="#713E2A" d="M 259 388 L 326 380 Q 404 403 459 498 L 418 479 Q 345 412 259 388 Z
+    M 741 388 L 674 380 Q 596 403 541 498 L 582 479 Q 655 412 741 388 Z"/>
+  <path fill="#FCCD91" d="M 330 626 Q 430 674 500 658 Q 571 655 680 609 Q 698 609 690 628 Q 631 729 510 750 Q 400 744 329 656 Q 312 633 330 626 Z"/>
+  <path fill="#472A20" d="M 337 637 Q 431 679 501 669 Q 590 660 672 621 Q 626 712 512 734 Q 402 726 337 637 Z"/>
+  <path fill="#925235" d="M 337 637 Q 431 679 501 669 Q 590 660 672 621 Q 602 679 516 696 Q 429 707 337 637 Z"/>
+</svg>
