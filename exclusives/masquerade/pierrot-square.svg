@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="pierrot-title">
+  <title id="pierrot-title">Neikiri Pierrot</title>
+  <desc>A porcelain-white Pierrot face with ink-black eyes, a single teardrop and a pleated collar.</desc>
+  <defs>
+    <linearGradient id="pierrot-porcelain" x1="10%" y1="0%" x2="85%" y2="100%">
+      <stop stop-color="#FFF9F1"/>
+      <stop offset="1" stop-color="#C8D1E2"/>
+    </linearGradient>
+  </defs>
+  <rect id="background" width="1000" height="1000" fill="#111923"/>
+  <path fill="#687891" d="M 247 720 Q 500 650 753 720 L 728 784 L 647 771 L 611 837 L 537 809 L 500 859 L 463 809 L 389 837 L 353 771 L 272 784 Z"/>
+  <path fill="#E9EBF4" d="M 247 720 L 423 704 L 353 771 L 272 784 Z M 463 716 H 537 L 500 859 L 463 809 Z
+    M 577 704 L 753 720 L 728 784 L 647 771 Z"/>
+  <path fill="#AEBBD0" d="M 308 477 Q 500 424 692 477 L 716 612 C 692 737 605 789 500 793 C 395 789 308 737 284 612 Z"/>
+  <path fill="url(#pierrot-porcelain)" d="M 500 188 C 655 188 764 279 775 418 C 790 588 680 713 559 752
+    Q 500 773 441 752 C 320 713 210 588 225 418 C 236 279 345 188 500 188 Z"/>
+  <path fill="#171D2C" d="M 287 391 Q 377 373 461 477 Q 440 515 387 512 Q 309 510 287 391 Z
+    M 713 391 Q 623 373 539 477 Q 560 515 613 512 Q 691 510 713 391 Z"/>
+  <path fill="none" stroke="#52617C" stroke-linecap="round" stroke-width="18" d="M 302 340 Q 361 322 426 367 M 698 340 Q 639 322 574 367"/>
+  <path fill="#182235" d="M 350 512 C 341 546 309 564 309 595 A 41 41 0 1 0 391 595 C 391 564 359 546 350 512 Z"/>
+  <path fill="#7E93AF" d="M 336 575 Q 319 593 330 608 Q 337 618 349 616 Q 333 602 336 575 Z"/>
+  <path fill="#AC3954" d="M 413 625 Q 462 649 500 644 Q 538 649 587 625 Q 607 617 597 638 Q 557 697 500 701 Q 443 697 403 638 Q 393 617 413 625 Z"/>
+</svg>

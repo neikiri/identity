@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="marionette-title">
+  <title id="marionette-title">Neikiri Marionette</title>
+  <desc>A carved wooden face with visible strings, brass pivots and a separate articulated jaw.</desc>
+  <defs>
+    <linearGradient id="marionette-wood" x1="15%" y1="10%" x2="85%" y2="95%">
+      <stop stop-color="#F6C18A"/>
+      <stop offset="1" stop-color="#C6714D"/>
+    </linearGradient>
+  </defs>
+  <rect id="background" width="1000" height="1000" fill="#211A25"/>
+  <path fill="none" stroke="#CFAB82" stroke-width="15" stroke-linecap="round" d="M 339 125 L 303 274 M 661 125 L 697 274 M 234 193 L 219 559 M 766 193 L 781 559"/>
+  <path fill="none" stroke="#F4D6A9" stroke-width="24" stroke-linecap="round" d="M 359 126 L 641 126"/>
+  <path fill="#8B453E" d="M 241 535 L 343 518 L 405 720 L 314 745 L 231 656 Z M 759 535 L 657 518 L 595 720 L 686 745 L 769 656 Z"/>
+  <path fill="url(#marionette-wood)" d="M 211 391 Q 213 274 331 229 Q 500 177 669 229 Q 787 274 789 391
+    L 755 555 L 668 634 L 591 629 L 500 657 L 409 629 L 332 634 L 245 555 Z"/>
+  <path fill="#F9D39F" d="M 254 323 Q 385 206 592 235 Q 382 238 254 323 Z M 728 321 Q 689 285 621 270 Q 700 272 728 321 Z"/>
+  <path fill="none" stroke="#9D4F3D" stroke-linecap="round" stroke-width="14" d="M 266 358 Q 344 321 422 362 M 734 358 Q 656 321 578 362 M 270 525 Q 289 553 333 562 M 730 525 Q 711 553 667 562"/>
+  <path fill="#34212C" d="M 262 396 Q 368 385 455 493 L 433 538 Q 309 544 262 396 Z
+    M 738 396 Q 632 385 545 493 L 567 538 Q 691 544 738 396 Z"/>
+  <path fill="#B55D47" d="M 346 681 Q 500 752 654 681 L 683 745 L 609 815 L 500 842 L 391 815 L 317 745 Z"/>
+  <path fill="#E19A67" d="M 346 681 Q 500 752 654 681 L 683 745 L 609 783 L 500 814 L 391 783 L 317 745 Z"/>
+  <path fill="none" stroke="#F1BD7C" stroke-linecap="round" stroke-width="15" d="M 432 777 Q 500 801 568 777"/>
+  <path fill="#FFD284" stroke="#733B39" stroke-width="14" d="M 336 598 A 39 39 0 1 1 258 598 A 39 39 0 1 1 336 598 Z
+    M 742 598 A 39 39 0 1 1 664 598 A 39 39 0 1 1 742 598 Z"/>
+  <path fill="none" stroke="#985440" stroke-linecap="round" stroke-width="13" d="M 285 607 L 309 589 M 691 589 L 715 607"/>
+</svg>

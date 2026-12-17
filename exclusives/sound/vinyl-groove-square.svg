@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="vinyl-groove-title">
+  <title id="vinyl-groove-title">Neikiri Vinyl Groove</title>
+  <desc>A black record with slanted record-groove eyes and concentric gold grooves forming a grin.</desc>
+  <defs>
+    <linearGradient id="vinyl-groove-disc" x1="13%" y1="8%" x2="95%" y2="93%">
+      <stop stop-color="#333246"/>
+      <stop offset="0.5" stop-color="#171923"/>
+      <stop offset="1" stop-color="#232736"/>
+    </linearGradient>
+    <linearGradient id="vinyl-groove-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop stop-color="#FFE7A6"/>
+      <stop offset="1" stop-color="#FFA457"/>
+    </linearGradient>
+  </defs>
+  <rect id="background" width="1000" height="1000" fill="#14101C"/>
+  <circle cx="500" cy="500" r="371" fill="url(#vinyl-groove-disc)" stroke="#686278" stroke-width="9"/>
+  <g fill="none" stroke="#525469" stroke-width="9">
+    <circle cx="500" cy="500" r="342"/>
+    <circle cx="500" cy="500" r="316"/>
+    <circle cx="500" cy="500" r="290"/>
+    <path stroke="#827993" stroke-linecap="round" d="M 280 224 A 352 352 0 0 1 437 153 M 252 265 A 342 342 0 0 1 410 170"/>
+  </g>
+  <path fill="url(#vinyl-groove-gold)" d="M 220 348 C 318 336 390 381 447 485 L 431 531 C 318 535 251 486 220 348 Z
+    M 780 348 C 682 336 610 381 553 485 L 569 531 C 682 535 749 486 780 348 Z"/>
+  <path fill="none" stroke="#725042" stroke-width="13" stroke-linecap="round" d="M 262 382 Q 355 388 412 480 M 274 423 Q 328 474 400 498
+    M 738 382 Q 645 388 588 480 M 726 423 Q 672 474 600 498"/>
+  <circle cx="500" cy="555" r="44" fill="#A35464"/>
+  <circle cx="500" cy="555" r="12" fill="#191923"/>
+  <g fill="none" stroke="url(#vinyl-groove-gold)" stroke-linecap="round">
+    <path stroke-width="30" d="M 326 622 A 212 212 0 0 0 674 622"/>
+    <path stroke-width="20" d="M 304 652 A 250 250 0 0 0 696 652"/>
+    <path stroke-width="13" d="M 289 683 A 286 286 0 0 0 711 683"/>
+  </g>
+</svg>

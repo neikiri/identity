@@ -1,6 +1,6 @@
 # Neikiri Identity
 
-Logos and profile images for Neikiri. Current version **v2.1.0** adds the [Chaos collection](#chaos) and [adjustable frame inset](#frames-and-custom-colors).
+Logos and profile images for Neikiri. Current version **v2.2.0** adds the [Masquerade](#masquerade) and [Sound](#sound) collections.
 
 <img src="sources/mask.svg" alt="White Neikiri mask on a black background" width="220">
 
@@ -14,6 +14,22 @@ Logos and profile images for Neikiri. Current version **v2.1.0** adds the [Chaos
 ## Exclusive avatars
 
 Choose a preview to open its square SVG. Circular SVGs are included in the release ZIP and can be generated with `--shape circle`.
+
+### Masquerade
+
+<a href="exclusives/masquerade/bauta-square.svg"><img src="exclusives/masquerade/bauta-square.svg" alt="Bauta" width="88"></a>
+<a href="exclusives/masquerade/harlequin-square.svg"><img src="exclusives/masquerade/harlequin-square.svg" alt="Harlequin" width="88"></a>
+<a href="exclusives/masquerade/pierrot-square.svg"><img src="exclusives/masquerade/pierrot-square.svg" alt="Pierrot" width="88"></a>
+<a href="exclusives/masquerade/jester-square.svg"><img src="exclusives/masquerade/jester-square.svg" alt="Jester" width="88"></a>
+<a href="exclusives/masquerade/marionette-square.svg"><img src="exclusives/masquerade/marionette-square.svg" alt="Marionette" width="88"></a>
+
+### Sound
+
+<a href="exclusives/sound/vinyl-groove-square.svg"><img src="exclusives/sound/vinyl-groove-square.svg" alt="Vinyl Groove" width="88"></a>
+<a href="exclusives/sound/cassette-loop-square.svg"><img src="exclusives/sound/cassette-loop-square.svg" alt="Cassette Loop" width="88"></a>
+<a href="exclusives/sound/bass-driver-square.svg"><img src="exclusives/sound/bass-driver-square.svg" alt="Bass Driver" width="88"></a>
+<a href="exclusives/sound/waveform-square.svg"><img src="exclusives/sound/waveform-square.svg" alt="Waveform" width="88"></a>
+<a href="exclusives/sound/tuning-fork-square.svg"><img src="exclusives/sound/tuning-fork-square.svg" alt="Tuning Fork" width="88"></a>
 
 ### Chaos
 
@@ -101,7 +117,7 @@ python build.py --dry-run
 python build.py --zip
 ```
 
-The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v2.1.0.zip` with those masks under `mask/` and both square and circle SVGs for all 45 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
+The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v2.2.0.zip` with those masks under `mask/` and both square and circle SVGs for all 55 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
 
 Filter the build by face color, background, shape, format, or raster size. For example, this command builds a transparent Amber avatar in PNG and WebP at 1024 × 1024 pixels.
 
