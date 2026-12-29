@@ -43,7 +43,7 @@ such as `'#ABC'` or `'#102030'`. Quote values that start with `#` in the shell.
 
 ## Shapes and filenames
 
-`mask-<face>-<background>-<shape>[-frame-<hex>-<width>pct[-inset-<inset>pct]][-<size>x<size>].<fmt>`
+`mask-<face>-<background>-<shape>[-frame-<paint>-<width>pct[-inset-<inset>pct]][-<size>x<size>].<fmt>`
 uses lowercase palette names or `hex-rrggbb` for custom colors. Mask PNG and WebP
 files include pixel dimensions.
 
@@ -60,6 +60,9 @@ WebP exports use lossless encoding.
 - `mask-amber-obsidian-circle.svg` is the circular Amber mask on Obsidian.
 - `mask-amber-transparent-circle-1024x1024.webp` is a transparent Amber avatar.
 - `mask-hex-aabbcc-hex-102030-square-frame-00d9ff-3pct.svg` uses custom face, background, and frame colors.
+
+`--frame` accepts a single RGB HEX color or comma-separated colors for a diagonal gradient.
+Filenames use `rrggbb` for a solid frame and `gradient-rrggbb-rrggbb` for a two-color gradient.
 
 `--frame-inset` sets the gap from the ring's outer edge to the edge of a centered circular crop
 as a percentage of the image width. The default is `2`. Use `0` to reach the crop edge.

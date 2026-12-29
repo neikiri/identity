@@ -36,14 +36,17 @@ class Export:
 
 @dataclass(frozen=True)
 class Frame:
-    color: str
+    colors: tuple[str, ...]
     width: float
     inset: float = DEFAULT_FRAME_INSET
 
     @property
     def suffix(self) -> str:
         width = str(self.width).removesuffix(".0")
-        suffix = f"-frame-{self.color[1:].lower()}-{width}pct"
+        paint = "-".join(color[1:].lower() for color in self.colors)
+        if len(self.colors) > 1:
+            paint = f"gradient-{paint}"
+        suffix = f"-frame-{paint}-{width}pct"
         if self.inset != DEFAULT_FRAME_INSET:
             inset = str(self.inset).removesuffix(".0")
             suffix += f"-inset-{inset}pct"
@@ -69,6 +72,10 @@ def parse_hex_color(value: str) -> str:
     if len(digits) == 3:
         digits = "".join(digit * 2 for digit in digits)
     return f"#{digits.upper()}"
+
+
+def parse_frame_colors(value: str) -> tuple[str, ...]:
+    return tuple(parse_hex_color(color.strip()) for color in value.split(","))
 
 
 def parse_palette_color(value: str, codes: dict, *, allow_original: bool = False) -> str:
@@ -184,19 +191,43 @@ def set_background(root: ET.Element, plate: ET.Element | None, color: str | None
         root.insert(0, ET.Element(f"{{{SVG_NS}}}{name}", {**bounds, "fill": color}))
 
 
+def frame_stroke(root: ET.Element, colors: tuple[str, ...]) -> str:
+    if len(colors) == 1:
+        return colors[0]
+
+    ids = {element.get("id") for element in root.iter()}
+    gradient_id = "export-frame-gradient"
+    while gradient_id in ids:
+        gradient_id += "-new"
+
+    defs = root.find(f"{{{SVG_NS}}}defs")
+    if defs is None:
+        defs = ET.SubElement(root, f"{{{SVG_NS}}}defs")
+    gradient = ET.SubElement(defs, f"{{{SVG_NS}}}linearGradient", {
+        "id": gradient_id, "x1": "0%", "y1": "0%", "x2": "100%", "y2": "100%",
+    })
+    for index, color in enumerate(colors):
+        offset = 100 * index / (len(colors) - 1)
+        ET.SubElement(gradient, f"{{{SVG_NS}}}stop", {"offset": f"{offset:.15g}%", "stop-color": color})
+    return f"url(#{gradient_id})"
+
+
 def add_frame(root: ET.Element, frame: Frame) -> None:
     bounds = circle_geometry(root)
     avatar_radius = float(bounds["r"])
     diameter = 2 * avatar_radius
     stroke_width = diameter * (frame.width / 100)
     outer_radius = avatar_radius - diameter * (frame.inset / 100)
+    source_frame = root.find(f"{{{SVG_NS}}}circle[@id='avatar-frame']")
+    if source_frame is not None:
+        root.remove(source_frame)
     # SVG centers the stroke on its path. Keep the outer edge at the same inset for every width.
     ET.SubElement(root, f"{{{SVG_NS}}}circle", {
         "cx": bounds["cx"],
         "cy": bounds["cy"],
         "r": f"{outer_radius - stroke_width / 2:.15g}",
         "fill": "none",
-        "stroke": frame.color,
+        "stroke": frame_stroke(root, frame.colors),
         "stroke-width": f"{stroke_width:.15g}",
     })
 
@@ -361,7 +392,7 @@ def write_reference(config: dict) -> Path:
         "",
         "## Shapes and filenames",
         "",
-        "`mask-<face>-<background>-<shape>[-frame-<hex>-<width>pct[-inset-<inset>pct]][-<size>x<size>].<fmt>`",
+        "`mask-<face>-<background>-<shape>[-frame-<paint>-<width>pct[-inset-<inset>pct]][-<size>x<size>].<fmt>`",
         "uses lowercase palette names or `hex-rrggbb` for custom colors. Mask PNG and WebP",
         "files include pixel dimensions.",
         "",
@@ -381,6 +412,9 @@ def write_reference(config: dict) -> Path:
         "- `mask-amber-obsidian-circle.svg` is the circular Amber mask on Obsidian.",
         f"- `mask-amber-transparent-circle-{config['raster_sizes'][0]}x{config['raster_sizes'][0]}.webp` is a transparent Amber avatar.",
         "- `mask-hex-aabbcc-hex-102030-square-frame-00d9ff-3pct.svg` uses custom face, background, and frame colors.",
+        "",
+        "`--frame` accepts a single RGB HEX color or comma-separated colors for a diagonal gradient.",
+        "Filenames use `rrggbb` for a solid frame and `gradient-rrggbb-rrggbb` for a two-color gradient.",
         "",
         "`--frame-inset` sets the gap from the ring's outer edge to the edge of a centered circular crop",
         "as a percentage of the image width. The default is `2`. Use `0` to reach the crop edge.",
@@ -416,7 +450,10 @@ def main() -> None:
     parser.add_argument("--shape", choices=config["shapes"], action="append", help="shape, repeatable")
     parser.add_argument("--format", choices=config["formats"], action="append", help="file format, repeatable")
     parser.add_argument("--size", type=int, action="append", help="square size in pixels, repeatable; exclusive sizes may be any positive integer")
-    parser.add_argument("--frame", type=parse_hex_color, metavar="HEX", help="add a circular frame in this RGB HEX color")
+    parser.add_argument(
+        "--frame", type=parse_frame_colors, metavar="HEX[,HEX...]",
+        help="circular frame in one RGB HEX color or a diagonal gradient of comma-separated colors",
+    )
     parser.add_argument(
         "--frame-width", type=parse_frame_width, metavar="PERCENT",
         help=f"frame thickness as a percentage of the avatar width (default: {DEFAULT_FRAME_WIDTH:g})",

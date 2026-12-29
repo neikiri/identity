@@ -1,6 +1,6 @@
 # Neikiri Identity
 
-Logos and profile images for Neikiri. In **v2.5.0**, the current Mask artwork and all [exclusive avatars](#exclusive-avatars) have transparent backgrounds. Colored backgrounds are available at [export time](#build-locally).
+Logos and profile images for Neikiri. In **v2.6.0**, the current Mask artwork and all [exclusive avatars](#exclusive-avatars) have transparent backgrounds. Colored backgrounds are available at [export time](#build-locally).
 
 <img src="sources/mask.svg" alt="White Neikiri mask on a transparent background" width="220">
 
@@ -14,6 +14,10 @@ Logos and profile images for Neikiri. In **v2.5.0**, the current Mask artwork an
 ## Exclusive avatars
 
 Choose a preview to open its transparent square SVG. The build ZIP names transparent square files `<name>-transparent.svg` and circular files `<name>-circle.svg`. Use `--shape circle` to export the circular version.
+
+### Socials
+
+<a href="exclusives/socials/google-transparent.svg"><img src="exclusives/socials/google-transparent.svg" alt="Google Mask" width="88"></a>
 
 ### Machina
 
@@ -133,7 +137,7 @@ python build.py --dry-run
 python build.py --zip
 ```
 
-The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v2.5.0.zip` with those masks under `mask/` and both square and circle SVGs for all 65 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
+The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v2.6.0.zip` with those masks under `mask/` and both square and circle SVGs for all 66 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
 
 Filter the build by face color, background, shape, format, or raster size. Filtered exports use a transparent background by default. For example, this command builds a transparent Amber avatar in PNG and WebP at 1024 × 1024 pixels.
 
@@ -153,20 +157,27 @@ python build.py --exclusive arcade/8-bit --size 256 --format webp --shape circle
 
 This writes `dist/exclusives/arcade/webp/8-bit-transparent-circle-256x256.webp`. The default export is the transparent square SVG at its source dimensions, for example `8-bit-transparent.svg`. Choose `--background 0` for transparency, `1` for Obsidian, `2` for Midnight, `original` for the avatar's former background, or a HEX color such as `'#17253A'`. Octo Cut stays transparent outside its silhouette when exported with `--shape circle --background original`. Exclusive exports accept any positive pixel size. PNG and WebP use the configured raster sizes when `--size` is omitted. Repeat `--size`, `--format`, `--shape`, or `--background` for multiple outputs. Add `--dry-run` to list the planned files without writing them.
 
+Export the Google Mask with its Midnight background and four-color frame for a profile picture.
+
+```sh
+python build.py --exclusive socials/google --background original --format png --size 1024
+```
+
 ### Frames and custom colors
 
-Add `--frame '#00D9FF'` to draw a colored ring on a Mask or exclusive avatar. Frames work with square and circle exports in SVG, PNG, and WebP.
+Add `--frame '#00D9FF'` for a solid ring or pass comma-separated RGB HEX colors for a diagonal gradient. Gradient colors are evenly spaced from top left to bottom right. Frames work with square and circle exports in SVG, PNG, and WebP. On the Google Mask, `--frame` replaces the built-in ring.
 
 - `--frame-width` controls thickness as a percentage of the image width. The default is `3`, about 31 px on a 1024 px image.
 - `--frame-inset` controls the gap from the ring's outer edge to the edge of a centered circular crop, also as a percentage of the image width. The default is `2`. Use a smaller value such as `0.5` for a larger ring, `0` to bring it to the crop edge, or a larger value for a tighter crop.
 
-Both options accept decimal values. The width must be positive, the inset must be zero or greater, and their sum must be below `50`. Export filenames include the frame color and width, plus the inset when it differs from `2`, for example `-frame-00d9ff-3pct-inset-0.5pct`.
+Both options accept decimal values. The width must be positive, the inset must be zero or greater, and their sum must be below `50`. Export filenames include the frame colors and width, plus the inset when it differs from `2`. For example, a solid ring can end in `-frame-00d9ff-3pct-inset-0.5pct` and a gradient ring can end in `-frame-gradient-00d9ff-ff69b4-3pct`.
 
 Use `--face` to set the Mask face color and `--background` to set either avatar's background. Both accept palette codes and RGB HEX colors. Custom colors use `hex-rrggbb` in filenames. `--face`, `--background`, and `--frame` accept three- or six-digit HEX with an optional `#`. Quote the value when it starts with `#`.
 
 ```sh
 python build.py --face '#F1B8FF' --background '#101522' --shape square --format png --size 1024 --frame '#00D9FF' --frame-inset 0.5
 python build.py --exclusive cosmic/saturn --background '#161B2B' --shape circle --format png --size 1024 --frame '#FFB800' --frame-width 5
+python build.py --face W --shape circle --format svg --frame '#00D9FF,#FF69B4'
 ```
 
 Browse the [frame gallery](frames/) for four examples and the commands that generated them.
