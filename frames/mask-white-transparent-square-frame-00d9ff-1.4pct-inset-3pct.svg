@@ -14,7 +14,6 @@
     </g>
   </defs>
   <g id="face" fill="#F5F7FF">
-    <use id="face-outline" xlink:href="#mask-shape" fill="none" stroke="#293341" stroke-width="26" stroke-linejoin="round" />
     <use xlink:href="#mask-shape" />
   </g>
   <circle cx="500" cy="500" r="463" fill="none" stroke="#00D9FF" stroke-width="14" />

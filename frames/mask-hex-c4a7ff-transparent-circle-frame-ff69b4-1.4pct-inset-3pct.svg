@@ -18,7 +18,6 @@
   </defs>
   <g clip-path="url(#avatar-circle)">
     <g id="face" fill="#C4A7FF">
-      <use id="face-outline" xlink:href="#mask-shape" fill="none" stroke="#293341" stroke-width="26" stroke-linejoin="round" />
       <use xlink:href="#mask-shape" />
     </g>
   </g>

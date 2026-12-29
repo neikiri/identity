@@ -243,9 +243,6 @@ def mask_svg(config: dict, face: str, background: str, shape: str) -> ET.Element
     face_group.set("fill", palette_color(config["face_colors"], face)["hex"])
     background_color = palette_color(config["background_colors"], background)["hex"]
     set_background(root, background_plate(root), background_color, shape)
-    outline = face_group.find("./*[@id='face-outline']")
-    if background_color is not None and outline is not None:
-        face_group.remove(outline)
 
     if shape == "circle":
         clip = ET.SubElement(defs, f"{{{SVG_NS}}}clipPath", {
@@ -346,8 +343,9 @@ def write_color_gallery(config: dict) -> Path:
         "Choose a color to open its transparent square SVG. See the [mask reference](../../docs/mask.md) for all export options.",
         "",
     ]
-    for start in range(0, len(images), 5):
-        row = images[start:start + 5]
+    columns = 4
+    for start in range(0, len(images), columns):
+        row = images[start:start + columns]
         headers = " | ".join(name for name, _ in row)
         separators = " | ".join("---" for _ in row)
         previews = " | ".join(

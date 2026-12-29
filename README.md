@@ -1,12 +1,12 @@
 # Neikiri Identity
 
-Logos and profile images for Neikiri. In **v2.6.0**, the current Mask artwork and all [exclusive avatars](#exclusive-avatars) have transparent backgrounds. Colored backgrounds are available at [export time](#build-locally).
+Logos and profile images for Neikiri. In **v2.7.0**, the Mask uses a solid black fill (`#000000`) on a transparent background. All Mask colors share the same outline-free eyes, brows, and smile. Colored backgrounds are available at [export time](#build-locally).
 
-<img src="sources/mask.svg" alt="White Neikiri mask on a transparent background" width="220">
+<img src="sources/mask.svg" alt="Black Neikiri mask on a transparent background" width="220">
 
 ## Logos
 
-- **Mask** is the current logo. The [source SVG](sources/mask.svg) is a white mask on a transparent background with the broader Amber Cut smile for legibility at avatar sizes. Choose any of the 15 face colors in the [SVG color gallery](mask/colors/) or see the [mask reference](docs/mask.md) for all export options.
+- **Mask** is the current logo. The [source SVG](sources/mask.svg) uses the broader Amber Cut smile for legibility at avatar sizes. Choose from 16 face colors in the [SVG color gallery](mask/colors/) or see the [mask reference](docs/mask.md) for all export options.
 - **Plain** and **Cyber** are earlier logos. The original assets are available in [legacy](legacy/).
 
 <img src="legacy/plain/plain-1000x1336.png" alt="Legacy Plain logo" height="110"> <img src="legacy/cyber/cyber-circle-1024x1024.png" alt="Legacy Cyber logo" height="110">
@@ -137,7 +137,9 @@ python build.py --dry-run
 python build.py --zip
 ```
 
-The full build writes 450 mask variants in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v2.6.0.zip` with those masks under `mask/` and both square and circle SVGs for all 66 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
+The full build writes 480 mask files in SVG, PNG, and WebP to `dist/mask/`. With `--zip`, it creates one `dist/identity-v2.7.0.zip` with those masks under `mask/` and both square and circle SVGs for all 66 exclusive avatars under `exclusives/`. Use `--output-dir` to choose another folder. A rerun replaces matching exports.
+
+Run `python build.py --face K --shape square` to export the transparent black Mask in all three formats.
 
 Filter the build by face color, background, shape, format, or raster size. Filtered exports use a transparent background by default. For example, this command builds a transparent Amber avatar in PNG and WebP at 1024 × 1024 pixels.
 

@@ -21,6 +21,7 @@ Regenerate this reference from [identity.json](../identity.json) with `python bu
 | `P` | Pink | `#FF69B4` |
 | `W` | White | `#F5F7FF` |
 | `S` | Silver | `#B8C2D1` |
+| `K` | Black | `#000000` |
 
 ## Background colors
 

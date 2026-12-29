@@ -18,8 +18,7 @@
         C 318 793 342 772 360 787 Z"/>
     </g>
   </defs>
-  <g id="face" fill="#FFFFFF">
-    <use id="face-outline" xlink:href="#mask-shape" fill="none" stroke="#293341" stroke-width="26" stroke-linejoin="round"/>
+  <g id="face" fill="#000000">
     <use xlink:href="#mask-shape"/>
   </g>
 </svg>

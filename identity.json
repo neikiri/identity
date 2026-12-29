@@ -14,7 +14,8 @@
     "M": {"name": "Magenta", "hex": "#E83DFF"},
     "P": {"name": "Pink", "hex": "#FF69B4"},
     "W": {"name": "White", "hex": "#F5F7FF"},
-    "S": {"name": "Silver", "hex": "#B8C2D1"}
+    "S": {"name": "Silver", "hex": "#B8C2D1"},
+    "K": {"name": "Black", "hex": "#000000"}
   },
   "background_colors": {
     "1": {"name": "Obsidian", "hex": "#0B0D12"},
